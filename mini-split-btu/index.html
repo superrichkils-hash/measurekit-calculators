@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Split BTU Sizing Calculator — AC & Heat Pump — MeasureKit</title>
+<meta name="description" content="Estimate the BTU size for a mini-split AC or heat pump from room dimensions, ceiling height, insulation, sun exposure, climate, kitchen and occupancy corrections.">
+<link rel="canonical" href="https://superrichkils-hash.github.io/measurekit-calculators/mini-split-btu/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureKit">
+<meta property="og:title" content="Mini-Split BTU Sizing Calculator — AC & Heat Pump — MeasureKit">
+<meta property="og:description" content="Estimate the BTU size for a mini-split AC or heat pump from room dimensions, ceiling height, insulation, sun exposure, climate, kitchen and occupancy corrections.">
+<meta property="og:url" content="https://superrichkils-hash.github.io/measurekit-calculators/mini-split-btu/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mini-Split AC / Heat Pump BTU Sizing Calculator", "url": "https://superrichkils-hash.github.io/measurekit-calculators/mini-split-btu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free mini-split BTU sizing calculator: room dimensions, ceiling height, insulation, sun exposure, climate, kitchen and occupancy corrections with standard 9K–36K size recommendation."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://superrichkils-hash.github.io/measurekit-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Mini-Split BTU Calculator", "item": "https://superrichkils-hash.github.io/measurekit-calculators/mini-split-btu/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many BTU per square foot do I need for a mini-split?", "acceptedAnswer": {"@type": "Answer", "text": "The common rule of thumb starts at 20 BTU per square foot for an 8 ft ceiling, then adjusts for ceiling height, insulation, sun exposure, climate, kitchen and occupancy. Treat the result as a starting point: an HVAC contractor's Manual J load calculation accounts for windows, airtightness and local design temperatures."}}, {"@type": "Question", "name": "Is a bigger mini-split always better?", "acceptedAnswer": {"@type": "Answer", "text": "No. An oversized unit cools the room quickly and shuts off (short cycling), which hurts dehumidification, comfort and efficiency. Choose the smallest standard size that covers your load — usually 9K, 12K, 18K, 24K or 36K BTU."}}, {"@type": "Question", "name": "Do mini-splits heat as well as they cool?", "acceptedAnswer": {"@type": "Answer", "text": "Most mini-splits are heat pumps that both cool and heat. Heating capacity drops as outdoor temperature falls: standard models suit mild-to-moderate climates, while cold-climate models are rated to operate in sub-zero temperatures. Check the product's low-ambient rating for your area."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">All calculators</a>
+<a href="../epoxy-resin/">Epoxy</a>
+<a href="../concrete-bags/">Concrete</a>
+<a href="../paver-base/">Paver base</a>
+<a href="../mini-split-btu/" aria-current="page">Mini-split BTU</a>
+<a href="../mulch-soil/">Mulch &amp; soil</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a href="../about/">About</a>
+<a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container-wide">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Mini-Split BTU Calculator</span>
+    </nav>
+    <h1>Mini-Split AC / Heat Pump BTU Sizing Calculator</h1>
+    <p class="page-lead">Enter your room size and conditions to get an adjusted BTU load, a sizing range, and the standard mini-split size that covers it.</p>
+  </div>
+</div>
+<div class="container-wide">
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="calc-wrap" aria-label="Mini-split BTU sizing calculator">
+        <div class="calc" data-calculator="minisplit">
+          <div class="calc-topbar">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" data-unit-btn="imperial" class="is-active" aria-pressed="true">Imperial (ft)</button>
+              <button type="button" data-unit-btn="metric" aria-pressed="false">Metric (m)</button>
+            </div>
+            <span class="calc-topnote">Starting rule: 20 BTU per sq ft at an 8 ft ceiling, then adjusted</span>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick presets</span>
+            <button type="button" class="preset-btn" data-preset="bedroom-12x14">Bedroom 12×14 ft</button>
+            <button type="button" class="preset-btn" data-preset="living-20x25">Living Room 20×25 ft</button>
+            <button type="button" class="preset-btn" data-preset="kitchen-12x16">Kitchen 15×20 ft (+kitchen)</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="ms-length">Room length</label>
+                  <div class="input-wrap">
+                    <input id="ms-length" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="15" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ms-width">Room width</label>
+                  <div class="input-wrap">
+                    <input id="ms-width" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="ms-ceiling">Ceiling height</label>
+                  <div class="input-wrap">
+                    <input id="ms-ceiling" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="8" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ms-insulation">Insulation</label>
+                  <select id="ms-insulation">
+                    <option value="poor">Poor — minimal insulation</option>
+                    <option value="average" selected>Average — standard insulation</option>
+                    <option value="good">Good — newer, tight envelope</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="ms-sun">Sun exposure</label>
+                  <select id="ms-sun">
+                    <option value="shaded">Shaded — mostly shade</option>
+                    <option value="average" selected>Average sun</option>
+                    <option value="heavy">Heavy sun — west-facing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ms-climate">Climate zone</label>
+                  <select id="ms-climate">
+                    <option value="mild">Mild — cool summers</option>
+                    <option value="moderate" selected>Moderate — mixed seasons</option>
+                    <option value="extreme">Hot-Cold — harsh summers or winters</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="ms-people">Extra people <span class="hint">beyond 2</span></label>
+                  <input id="ms-people" type="number" inputmode="decimal" min="0" max="10" step="1" value="0" autocomplete="off">
+                </div>
+                <div class="field">
+                  <span class="field-label">Kitchen</span>
+                  <div class="field-check">
+                    <input type="checkbox" id="ms-kitchen">
+                    <label for="ms-kitchen">This room is a kitchen <span class="hint">Adds 4,000 BTU for cooking appliances and heat.</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="price-block">
+                <p class="price-block-title">Optional: estimate equipment cost</p>
+                <div class="field">
+                  <label for="ms-price">Price per unit <span class="hint">optional</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input id="ms-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 900" autocomplete="off">
+                    <span class="unit-suffix">/ unit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="result-hero">
+                <span class="result-label">Recommended mini-split size</span>
+                <strong class="result-main" data-out="sizeMain">9,000 BTU (9K)</strong>
+                <span class="result-sub" data-out="sizeSub">≈ 2.64 kW cooling capacity</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><span class="stat-label">Sizing range (±10%)</span><strong class="stat-value" data-out="rangeOut" style="font-size:1.05rem">5,400 – 6,600 BTU</strong><span class="stat-sub">conditions before rounding</span></div>
+                <div class="stat"><span class="stat-label">Adjusted load</span><strong class="stat-value" data-out="adjustedBTU">6,000 BTU</strong><span class="stat-sub">after all corrections</span></div>
+                <div class="stat"><span class="stat-label">Room area</span><strong class="stat-value" data-out="areaOut">300 sq ft</strong><span class="stat-sub">length × width</span></div>
+                <div class="stat"><span class="stat-label">Base load</span><strong class="stat-value" data-out="baseBTU">6,000 BTU</strong><span class="stat-sub">20 BTU/sq ft × ceiling factor</span></div>
+              </div>
+              <p class="out-note">Standard sizes — the smallest size that covers your load is highlighted:</p>
+              <ul class="size-pills">
+                <li><span class="size-pill" data-size="9000">9K</span></li>
+                <li><span class="size-pill" data-size="12000">12K</span></li>
+                <li><span class="size-pill" data-size="18000">18K</span></li>
+                <li><span class="size-pill" data-size="24000">24K</span></li>
+                <li><span class="size-pill" data-size="36000">36K</span></li>
+              </ul>
+              <ul class="break-list">
+                <li><span class="bk-label">Ceiling height factor</span><span class="bk-value" data-out="ceilingFactor">×1.00</span></li>
+                <li><span class="bk-label">Insulation</span><span class="bk-value" data-out="insulationFactor">×1.00</span></li>
+                <li><span class="bk-label">Sun exposure</span><span class="bk-value" data-out="sunFactor">×1.00</span></li>
+                <li><span class="bk-label">Climate zone</span><span class="bk-value" data-out="climateFactor">×1.00</span></li>
+                <li><span class="bk-label">Combined condition factor</span><span class="bk-value" data-out="conditionFactor">×1.00</span></li>
+                <li><span class="bk-label">Kitchen</span><span class="bk-value" data-out="kitchenBTU">0 BTU</span></li>
+                <li><span class="bk-label">Extra people</span><span class="bk-value" data-out="peopleBTU">0 BTU</span></li>
+                <li class="bk-total"><span class="bk-label">Adjusted load</span><span class="bk-value" data-out="adjustedBTU">6,000 BTU</span></li>
+              </ul>
+              <p class="out-note" data-out="sizeNote">Pick the smallest standard size that covers your load. Oversizing leads to short cycling and weaker dehumidification.</p>
+              <div class="cost-box">
+                <span class="cost-label">Estimated equipment cost</span>
+                <span class="cost-value" data-out="costTotal">—</span>
+                <p class="cost-sub" data-out="costSub">Enter an optional price per unit above to estimate equipment cost.</p>
+              </div>
+              <div class="copy-row">
+                <button type="button" class="btn btn-primary btn-block" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy Sizing Summary</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Estimate only — confirm final equipment size, electrical requirements and permits with a licensed HVAC professional and your local building department (a Manual J load calculation is the standard).</span></p>
+      </section>
+      <!-- AD-SLOT mobile in-article 320×100 (DISABLED until AdSense approval).
+     Shown below the results card with a 24px gap. Uncomment after approval and place your AdSense unit inside.
+<div class="ad-slot ad-slot-mobile-inline" aria-hidden="true"></div>
+-->
+
+      <article class="article">
+        <h2>Room size to BTU quick reference</h2>
+        <p>Average conditions: <strong>8 ft ceiling, average insulation, average sun, moderate climate, no kitchen, two occupants</strong>. Add 4,000 BTU for a kitchen and 600 BTU per extra person.</p>
+        <div class="table-scroll">
+  <table class="data-table">
+    <caption class="visually-hidden">Mini-split BTU sizing by room size under average conditions</caption>
+    <thead><tr><th scope="col">Room size</th><th scope="col" class="num">Base load (20 BTU/sq ft)</th><th scope="col" class="num">Recommended standard size</th></tr></thead>
+    <tbody>
+      <tr><td>10 × 12 ft (120 sq ft)</td><td class="num">2,400</td><td class="num">1 × 9,000 BTU</td></tr><tr><td>12 × 14 ft (168 sq ft)</td><td class="num">3,360</td><td class="num">1 × 9,000 BTU</td></tr><tr><td>12 × 16 ft (192 sq ft)</td><td class="num">3,840</td><td class="num">1 × 9,000 BTU</td></tr><tr><td>15 × 20 ft (300 sq ft)</td><td class="num">6,000</td><td class="num">1 × 9,000 BTU</td></tr><tr><td>20 × 20 ft (400 sq ft)</td><td class="num">8,000</td><td class="num">1 × 9,000 BTU</td></tr><tr><td>20 × 25 ft (500 sq ft)</td><td class="num">10,000</td><td class="num">1 × 12,000 BTU</td></tr><tr><td>20 × 30 ft (600 sq ft)</td><td class="num">12,000</td><td class="num">1 × 12,000 BTU</td></tr><tr><td>25 × 32 ft (800 sq ft)</td><td class="num">16,000</td><td class="num">1 × 18,000 BTU</td></tr><tr><td>25 × 40 ft (1,000 sq ft)</td><td class="num">20,000</td><td class="num">1 × 24,000 BTU</td></tr><tr><td>30 × 40 ft (1,200 sq ft)</td><td class="num">24,000</td><td class="num">1 × 24,000 BTU</td></tr><tr><td>30 × 50 ft (1,500 sq ft)</td><td class="num">30,000</td><td class="num">1 × 36,000 BTU</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- AD-SLOT desktop in-article 728×90 / responsive (DISABLED until AdSense approval).
+     Sits between the quick reference table and the formula section (28px top margin, reserved height to prevent CLS).
+<div class="ad-slot ad-slot-inline" aria-hidden="true"></div>
+-->
+
+        <h2>How this calculator works</h2>
+        <div class="formula-box">
+  <div class="formula-title">Formulas</div>
+  <div class="fx">Base load (BTU) = Area (sq ft) × 20 × (Ceiling height ÷ 8)</div>
+  <div class="fx">Insulation:   Poor ×1.20   ·   Average ×1.00   ·   Good ×0.90</div>
+  <div class="fx">Sun exposure: Shaded ×0.90  ·   Average ×1.00   ·   Heavy ×1.10</div>
+  <div class="fx">Climate:      Mild ×0.90    ·   Moderate ×1.00  ·   Hot-Cold ×1.10</div>
+  <div class="fx">Adjusted load = Base × insulation × sun × climate + 4,000 (kitchen) + 600 × extra people</div>
+  <div class="fx">Sizing range = Adjusted load ±10%</div>
+  <div class="fx">Recommended size = smallest standard size (9K / 12K / 18K / 24K / 36K) that covers the adjusted load</div>
+</div>
+        <p>The 20 BTU per sq ft starting point is the most common rule of thumb for mini-splits. The percentage corrections are typical planning adjustments, not code requirements. Real loads depend on window area and orientation, air leakage, shading, duct losses and local design temperatures — an HVAC contractor's <strong>Manual J</strong> calculation is the accurate way to size equipment.</p>
+
+        <h2>Worked example</h2>
+        <div class="example-card">
+  <h4>Worked example — 15 × 20 ft room, 8 ft ceiling, average conditions, no kitchen</h4>
+  <ul class="steps">
+      <li><span>Area: 15 × 20 = 300 sq ft → base load 300 × 20 = <strong>6,000 BTU</strong></span></li>
+      <li><span>Ceiling 8 ÷ 8 = ×1.00 · insulation ×1.00 · sun ×1.00 · climate ×1.00 → 6,000 BTU</span></li>
+      <li><span>Adjusted load: 6,000 BTU · range 5,400–6,600 BTU → <strong>9,000 BTU (9K)</strong></span></li>
+      <li><span>Same room with a kitchen (+4,000 BTU): 10,000 BTU → range 9,000–11,000 BTU → <strong>12,000 BTU (12K)</strong></span></li>
+  </ul>
+</div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+<details class="faq-item">
+  <summary>How many BTU per square foot do I need for a mini-split?</summary>
+  <div class="faq-answer"><p>The common rule of thumb starts at 20 BTU per square foot for an 8 ft ceiling, then adjusts for ceiling height, insulation, sun exposure, climate, kitchen and occupancy. Treat the result as a starting point: an HVAC contractor's Manual J load calculation accounts for windows, airtightness and local design temperatures.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Is a bigger mini-split always better?</summary>
+  <div class="faq-answer"><p>No. An oversized unit cools the room quickly and shuts off (short cycling), which hurts dehumidification, comfort and efficiency. Choose the smallest standard size that covers your load — usually 9K, 12K, 18K, 24K or 36K BTU.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Do mini-splits heat as well as they cool?</summary>
+  <div class="faq-answer"><p>Most mini-splits are heat pumps that both cool and heat. Heating capacity drops as outdoor temperature falls: standard models suit mild-to-moderate climates, while cold-climate models are rated to operate in sub-zero temperatures. Check the product's low-ambient rating for your area.</p></div>
+</details>
+</div>
+
+        <h2>Related calculators</h2>
+        <div class="related-grid">
+<a class="related-card" href="../epoxy-resin/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span>
+  <span><strong>Epoxy Resin Calculator</strong><span class="desc">Total epoxy, exact Part A / Part B for 1:1, 2:1, 3:1 and 4:1 mixes, and how many pour passes you need.</span></span>
+</a>
+<a class="related-card" href="../concrete-bags/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+  <span><strong>Concrete Bag Calculator</strong><span class="desc">Slabs and round fence post holes — 40, 60 and 80 lb bag counts, cubic yards, waste and optional cost.</span></span>
+</a>
+<a class="related-card" href="../paver-base/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg></span>
+  <span><strong>Paver Base, Sand &amp; Gravel</strong><span class="desc">Crushed gravel base in cu yd and tons, 1 in bedding sand, polymeric sand bags and edge restraint.</span></span>
+</a>
+</div>
+      </article>
+    </div>
+    <aside class="tool-sidebar" aria-label="More calculators">
+  <!-- AD-SLOT sidebar 300×600 (DISABLED until AdSense approval — no ad code is loaded today).
+       To enable: uncomment the block below after inserting your approved AdSense unit inside it.
+  <div class="ad-slot ad-slot-sidebar" aria-hidden="true"></div>
+  -->
+  <div class="side-card">
+    <h3>More calculators</h3>
+    <ul class="side-link-list">
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <div class="side-card">
+    <h3>Free &amp; private</h3>
+    <p>No sign-up, no email, no ad scripts. Every calculation runs in your browser.</p>
+    <p><a href="../about/">How we calculate →</a></p>
+  </div>
+</aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+        <p>Free, fast material calculators for contractors and DIYers. Real formulas, built-in waste factors, Imperial and metric — no sign-up.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Calculators</h3>
+        <ul>
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator</a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator</a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>MeasureKit</h3>
+        <ul>
+          <li><a href="../about/">About &amp; methodology</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact &amp; corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MeasureKit. All rights reserved.</p>
+      <p class="footer-disclaimer">Planning estimates only — verify quantities against product labels, supplier guidance and local building codes before ordering.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>

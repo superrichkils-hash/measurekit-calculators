@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://superrichkils-hash.github.io/measurekit-calculators/sitemap.xml

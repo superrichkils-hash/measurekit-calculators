@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epoxy Resin Volume & Mix Ratio Calculator — MeasureKit</title>
+<meta name="description" content="Calculate how much epoxy resin you need in fl oz, gallons or liters, with exact Part A and Part B amounts for 1:1, 2:1, 3:1 or 4:1 mixes, waste factor and pour-pass guide.">
+<link rel="canonical" href="https://superrichkils-hash.github.io/measurekit-calculators/epoxy-resin/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureKit">
+<meta property="og:title" content="Epoxy Resin Volume & Mix Ratio Calculator — MeasureKit">
+<meta property="og:description" content="Calculate how much epoxy resin you need in fl oz, gallons or liters, with exact Part A and Part B amounts for 1:1, 2:1, 3:1 or 4:1 mixes, waste factor and pour-pass guide.">
+<meta property="og:url" content="https://superrichkils-hash.github.io/measurekit-calculators/epoxy-resin/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Epoxy Resin Volume & Mix Ratio Calculator", "url": "https://superrichkils-hash.github.io/measurekit-calculators/epoxy-resin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free epoxy resin volume and mix ratio calculator: total epoxy in fl oz, gallons or liters with exact Part A and Part B amounts and pour-pass guidance."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://superrichkils-hash.github.io/measurekit-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Epoxy Resin Calculator", "item": "https://superrichkils-hash.github.io/measurekit-calculators/epoxy-resin/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What epoxy mix ratio should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the ratio printed on your resin's label — mixing by volume and mixing by weight are not interchangeable. Many tabletop and art resins use 1:1 or 2:1 by volume, while casting and laminating resins often use 2:1, 3:1 or 4:1. Measure each part in separate graduated cups; an inaccurate ratio can leave epoxy tacky or prevent it from curing."}}, {"@type": "Question", "name": "How do I convert cubic inches of epoxy to fluid ounces?", "acceptedAnswer": {"@type": "Answer", "text": "One US fluid ounce equals 1.8047 cubic inches, so divide your volume in cubic inches by 1.8047. To get liters, multiply cubic inches by 0.016387. This calculator does both conversions automatically, including the waste factor."}}, {"@type": "Question", "name": "How thick can I pour epoxy in one pass?", "acceptedAnswer": {"@type": "Answer", "text": "As a general guide, tabletop and coating resins are poured up to 1/8 in (3 mm) per pass, and deep-pour casting resins up to 1/2 in (12 mm) per pass. Always follow the manufacturer's technical data sheet: maximum depth depends on the product and ambient temperature, and pouring too deep can cause overheating (exotherm), bubbles and cracks."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">All calculators</a>
+<a href="../epoxy-resin/" aria-current="page">Epoxy</a>
+<a href="../concrete-bags/">Concrete</a>
+<a href="../paver-base/">Paver base</a>
+<a href="../mini-split-btu/">Mini-split BTU</a>
+<a href="../mulch-soil/">Mulch &amp; soil</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a href="../about/">About</a>
+<a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container-wide">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Epoxy Resin Calculator</span>
+    </nav>
+    <h1>Epoxy Resin Volume &amp; Mix Ratio Calculator</h1>
+    <p class="page-lead">Enter your pour size for total epoxy in fl oz, gallons or liters — plus the exact Part A and Part B amounts.</p>
+  </div>
+</div><div class="container-wide">
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="calc-wrap" aria-label="Epoxy resin calculator">
+        <div class="calc" data-calculator="epoxy">
+          <div class="calc-topbar">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" data-unit-btn="imperial" class="is-active" aria-pressed="true">Imperial (ft · in)</button>
+              <button type="button" data-unit-btn="metric" aria-pressed="false">Metric (m · cm)</button>
+            </div>
+            <span class="calc-topnote">Results update as you type · waste factor included</span>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick presets</span>
+            <button type="button" class="preset-btn" data-preset="river-table">River Table 6×3 ft (2&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="bar-top">Bar Top 8×2 ft (1/8&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="tray">Tray 12×8 in (1/4&quot;)</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="ep-length">Length</label>
+                  <div class="input-wrap">
+                    <input id="ep-length" name="ep-length" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="2" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ep-width">Width</label>
+                  <div class="input-wrap">
+                    <input id="ep-width" name="ep-width" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="3" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="ep-depth">Pour depth</label>
+                  <div class="input-wrap">
+                    <input id="ep-depth" name="ep-depth" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="0.125" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="ep-ratio">Mix ratio <span class="hint">A : B by volume</span></label>
+                  <select id="ep-ratio" name="ep-ratio">
+                    <option value="1:1">1 : 1</option>
+                    <option value="2:1" selected>2 : 1</option>
+                    <option value="3:1">3 : 1</option>
+                    <option value="4:1">4 : 1</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <div class="waste-head">
+                  <label for="ep-waste">Waste factor</label>
+                  <output class="waste-value" data-out="wastePct" for="ep-waste">10%</output>
+                </div>
+                <input id="ep-waste" name="ep-waste" data-field="waste" type="range" min="0" max="30" step="1" value="10">
+                <div class="waste-scale"><span>0%</span><span>15%</span><span>30%</span></div>
+              </div>
+              <div class="price-block">
+                <p class="price-block-title">Optional: estimate material cost</p>
+                <div class="field">
+                  <label for="ep-price">Price per US gallon <span class="hint">optional</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input id="ep-price" name="ep-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 40" autocomplete="off">
+                    <span class="unit-suffix">/ gal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="result-hero">
+                <span class="result-label">Total mixed epoxy needed (incl. waste)</span>
+                <strong class="result-main" data-out="totalMain">65.8 fl oz</strong>
+                <span class="result-sub" data-out="totalSub">0.514 gal · 1.95 L</span>
+              </div>
+              <div class="part-grid">
+                <div class="part-card">
+                  <span class="part-tag"><span class="part-dot"></span>Part A</span>
+                  <strong class="part-amount" data-out="partAMain">43.9 fl oz</strong>
+                  <span class="part-sub" data-out="partASub">0.343 gal</span>
+                </div>
+                <div class="part-card part-b">
+                  <span class="part-tag"><span class="part-dot"></span>Part B</span>
+                  <strong class="part-amount" data-out="partBMain">21.9 fl oz</strong>
+                  <span class="part-sub" data-out="partBSub">0.171 gal</span>
+                </div>
+              </div>
+              <p class="out-note" data-out="mixNote">Mix 2 : 1 by volume (66.7% Part A / 33.3% Part B)</p>
+              <div class="pour-grid">
+                <div class="pour-card">
+                  <span class="pour-label">Tabletop / coating epoxy</span>
+                  <span class="pour-value" data-out="poursTabletop">1 pour</span>
+                  <span class="pour-sub">Max 1/8 in (3 mm) per pour</span>
+                </div>
+                <div class="pour-card">
+                  <span class="pour-label">Deep-pour epoxy</span>
+                  <span class="pour-value" data-out="poursDeep">1 pour</span>
+                  <span class="pour-sub">Max 1/2 in (12 mm) per pour</span>
+                </div>
+              </div>
+              <div class="cost-box">
+                <span class="cost-label">Estimated material cost</span>
+                <span class="cost-value" data-out="costTotal">—</span>
+                <p class="cost-sub" data-out="costSub">Enter an optional price per gallon above to estimate material cost.</p>
+              </div>
+              <div class="copy-row">
+                <button type="button" class="btn btn-primary btn-block" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy Shopping List</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- AD-SLOT mobile in-article 320×100 (DISABLED until AdSense approval).
+     Shown below the results card with a 24px gap. Uncomment after approval and place your AdSense unit inside.
+<div class="ad-slot ad-slot-mobile-inline" aria-hidden="true"></div>
+-->
+
+      <article class="article">
+        <h2>Epoxy volume quick reference</h2>
+        <p>Common pours at a glance — volumes shown <strong>before waste</strong>. Use the calculator above to add a waste factor and split Part A / Part B.</p>
+        <div class="table-scroll">
+  <table class="data-table">
+    <caption class="visually-hidden">Epoxy resin volume by common pour size, before waste</caption>
+    <thead><tr><th scope="col">Pour size</th><th scope="col" class="num">Depth</th><th scope="col" class="num">Total (fl oz)</th><th scope="col" class="num">Gallons</th><th scope="col" class="num">Liters</th></tr></thead>
+    <tbody>
+      <tr><td>12 × 12 in tray</td><td class="num">1/8 in</td><td class="num">10.0</td><td class="num">0.08</td><td class="num">0.29</td></tr><tr><td>24 × 24 in panel</td><td class="num">1/8 in</td><td class="num">39.9</td><td class="num">0.31</td><td class="num">1.18</td></tr><tr><td>24 × 36 in tabletop</td><td class="num">1/8 in</td><td class="num">59.8</td><td class="num">0.47</td><td class="num">1.77</td></tr><tr><td>36 × 48 in tabletop</td><td class="num">1/8 in</td><td class="num">119.7</td><td class="num">0.94</td><td class="num">3.54</td></tr><tr><td>48 × 60 in (4 × 5 ft)</td><td class="num">1/8 in</td><td class="num">199.5</td><td class="num">1.56</td><td class="num">5.90</td></tr><tr><td>48 × 60 in (4 × 5 ft)</td><td class="num">1/4 in</td><td class="num">399.0</td><td class="num">3.12</td><td class="num">11.80</td></tr><tr><td>72 × 36 in river table</td><td class="num">1/2 in</td><td class="num">718.1</td><td class="num">5.61</td><td class="num">21.24</td></tr><tr><td>72 × 36 in river table</td><td class="num">1 in</td><td class="num">1,436.3</td><td class="num">11.22</td><td class="num">42.48</td></tr><tr><td>72 × 36 in river table</td><td class="num">2 in</td><td class="num">2,872.5</td><td class="num">22.44</td><td class="num">84.95</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- AD-SLOT desktop in-article 728×90 / responsive (DISABLED until AdSense approval).
+     Sits between the quick reference table and the formula section (28px top margin, reserved height to prevent CLS).
+<div class="ad-slot ad-slot-inline" aria-hidden="true"></div>
+-->
+
+        <h2>How this calculator works</h2>
+        <p>Epoxy is sold and mixed by volume, so the whole calculation starts from cubic inches:</p>
+        <div class="formula-box">
+  <div class="formula-title">Formulas</div>
+  <div class="fx">Volume (cu in) = Length (in) × Width (in) × Pour depth (in)</div>
+  <div class="fx">Total with waste = Volume × (1 + Waste % ÷ 100)</div>
+  <div class="fx">US fl oz = cu in ÷ 1.8047   (1 US fl oz = 1.8047 cu in)</div>
+  <div class="fx">Gallons = fl oz ÷ 128</div>
+  <div class="fx">Liters = cu in × 0.016387   (1 cu in = 16.387 mL)</div>
+  <div class="fx">Part A = Total × A ÷ (A + B)   ·   Part B = Total × B ÷ (A + B)</div>
+  <div class="fx">Pour passes = Pour depth ÷ max depth per pour, rounded up   (1/8 in coating · 1/2 in deep pour)</div>
+</div>
+        <p>One important note: <strong>the mix ratio here is by volume</strong>. If your resin's label specifies a ratio by weight instead, weigh each part separately — volume and weight ratios are not interchangeable. The waste factor (10% by default) covers resin left in the mixing cups, coating the bucket and squeegee, and small spillage.</p>
+
+        <h2>Worked example</h2>
+        <div class="example-card">
+  <h4>Worked example — 24 × 36 in tabletop, 1/8 in pour, 2:1 mix, 10% waste</h4>
+  <ul class="steps">
+      <li><span>Volume: 24 × 36 × 0.125 = <strong>108 cu in</strong></span></li>
+      <li><span>With 10% waste: 108 × 1.10 = <strong>118.8 cu in</strong></span></li>
+      <li><span>Total epoxy: 118.8 ÷ 1.8047 = <strong>65.8 fl oz</strong> = 0.514 gal = 1.95 L</span></li>
+      <li><span>Part A (two-thirds): <strong>43.9 fl oz</strong> (0.343 gal) · Part B (one-third): <strong>21.9 fl oz</strong> (0.171 gal)</span></li>
+      <li><span>Pour passes: <strong>1 pass</strong> at 1/8 in for both tabletop (≤ 1/8 in) and deep-pour (≤ 1/2 in) epoxy</span></li>
+  </ul>
+</div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+<details class="faq-item">
+  <summary>What epoxy mix ratio should I use?</summary>
+  <div class="faq-answer"><p>Use the ratio printed on your resin's label — mixing by volume and mixing by weight are not interchangeable. Many tabletop and art resins use 1:1 or 2:1 by volume, while casting and laminating resins often use 2:1, 3:1 or 4:1. Measure each part in separate graduated cups; an inaccurate ratio can leave epoxy tacky or prevent it from curing.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How do I convert cubic inches of epoxy to fluid ounces?</summary>
+  <div class="faq-answer"><p>One US fluid ounce equals 1.8047 cubic inches, so divide your volume in cubic inches by 1.8047. To get liters, multiply cubic inches by 0.016387. This calculator does both conversions automatically, including the waste factor.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How thick can I pour epoxy in one pass?</summary>
+  <div class="faq-answer"><p>As a general guide, tabletop and coating resins are poured up to 1/8 in (3 mm) per pass, and deep-pour casting resins up to 1/2 in (12 mm) per pass. Always follow the manufacturer's technical data sheet: maximum depth depends on the product and ambient temperature, and pouring too deep can cause overheating (exotherm), bubbles and cracks.</p></div>
+</details>
+</div>
+
+        <h2>Related calculators</h2>
+        <div class="related-grid">
+<a class="related-card" href="../concrete-bags/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+  <span><strong>Concrete Bag Calculator</strong><span class="desc">Slabs and round fence post holes — 40, 60 and 80 lb bag counts, cubic yards, waste and optional cost.</span></span>
+</a>
+<a class="related-card" href="../paver-base/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg></span>
+  <span><strong>Paver Base, Sand &amp; Gravel</strong><span class="desc">Crushed gravel base in cu yd and tons, 1 in bedding sand, polymeric sand bags and edge restraint.</span></span>
+</a>
+<a class="related-card" href="../mini-split-btu/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>
+  <span><strong>Mini-Split BTU Calculator</strong><span class="desc">Size an AC or heat pump with ceiling height, insulation, sun, climate, kitchen and occupancy corrections.</span></span>
+</a>
+</div>
+      </article>
+    </div>
+    <aside class="tool-sidebar" aria-label="More calculators">
+  <!-- AD-SLOT sidebar 300×600 (DISABLED until AdSense approval — no ad code is loaded today).
+       To enable: uncomment the block below after inserting your approved AdSense unit inside it.
+  <div class="ad-slot ad-slot-sidebar" aria-hidden="true"></div>
+  -->
+  <div class="side-card">
+    <h3>More calculators</h3>
+    <ul class="side-link-list">
+        <li><a href="../concrete-bags/">Concrete Bag Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <div class="side-card">
+    <h3>Free &amp; private</h3>
+    <p>No sign-up, no email, no ad scripts. Every calculation runs in your browser.</p>
+    <p><a href="../about/">How we calculate →</a></p>
+  </div>
+</aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+        <p>Free, fast material calculators for contractors and DIYers. Real formulas, built-in waste factors, Imperial and metric — no sign-up.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Calculators</h3>
+        <ul>
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator</a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator</a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>MeasureKit</h3>
+        <ul>
+          <li><a href="../about/">About &amp; methodology</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact &amp; corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MeasureKit. All rights reserved.</p>
+      <p class="footer-disclaimer">Planning estimates only — verify quantities against product labels, supplier guidance and local building codes before ordering.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>

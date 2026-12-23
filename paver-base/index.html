@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paver Base, Sand & Gravel Calculator — MeasureKit</title>
+<meta name="description" content="Calculate pavers, crushed gravel base in cubic yards and tons, 1 in bedding sand, polymeric sand bags and edge restraint linear feet for your patio or walkway.">
+<link rel="canonical" href="https://superrichkils-hash.github.io/measurekit-calculators/paver-base/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureKit">
+<meta property="og:title" content="Paver Base, Sand & Gravel Calculator — MeasureKit">
+<meta property="og:description" content="Calculate pavers, crushed gravel base in cubic yards and tons, 1 in bedding sand, polymeric sand bags and edge restraint linear feet for your patio or walkway.">
+<meta property="og:url" content="https://superrichkils-hash.github.io/measurekit-calculators/paver-base/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paver Base, Sand & Gravel Calculator", "url": "https://superrichkils-hash.github.io/measurekit-calculators/paver-base/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free paver base calculator: pavers, crushed gravel base in cubic yards and tons, bedding sand, polymeric sand bags and edge restraint for patios and walkways."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://superrichkils-hash.github.io/measurekit-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Paver Base, Sand & Gravel Calculator", "item": "https://superrichkils-hash.github.io/measurekit-calculators/paver-base/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How deep should paver base be?", "acceptedAnswer": {"@type": "Answer", "text": "For patios, walkways and other foot-traffic areas, 4 in of compacted crushed stone is the common minimum. Use 6 in for driveways or where vehicles park, and more over soft or clay soils. Follow the base with 1 in of bedding sand."}}, {"@type": "Question", "name": "How many bags of polymeric sand do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Most 50 lb bags cover roughly 60–75 sq ft with about 1/8 in joints on standard pavers. Wider joints, deeper joints on thick pavers, or product lost to wetting push you toward the higher bag count. The calculator shows a range using that coverage guide."}}, {"@type": "Question", "name": "How much does a cubic yard of crushed gravel weigh?", "acceptedAnswer": {"@type": "Answer", "text": "A widely used estimating figure is 1.35 US tons (about 2,700 lb) per cubic yard of crushed stone. Actual weight varies with stone type and moisture content, so confirm with your supplier before ordering by weight."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">All calculators</a>
+<a href="../epoxy-resin/">Epoxy</a>
+<a href="../concrete-bags/">Concrete</a>
+<a href="../paver-base/" aria-current="page">Paver base</a>
+<a href="../mini-split-btu/">Mini-split BTU</a>
+<a href="../mulch-soil/">Mulch &amp; soil</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a href="../about/">About</a>
+<a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container-wide">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Paver Base Calculator</span>
+    </nav>
+    <h1>Paver Base, Sand & Gravel Calculator</h1>
+    <p class="page-lead">Enter your patio size to get pavers, gravel base, bedding sand, polymeric sand and edge restraint in one list.</p>
+  </div>
+</div>
+<div class="container-wide">
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="calc-wrap" aria-label="Paver base calculator">
+        <div class="calc" data-calculator="paver">
+          <div class="calc-topbar">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" data-unit-btn="imperial" class="is-active" aria-pressed="true">Imperial (ft · in)</button>
+              <button type="button" data-unit-btn="metric" aria-pressed="false">Metric (m · cm)</button>
+            </div>
+            <span class="calc-topnote">Base: 4–6 in crushed gravel · 1 in bedding sand · 1.35 ton/cu yd</span>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick presets</span>
+            <button type="button" class="preset-btn" data-preset="patio-12x12">Patio 12×12 ft</button>
+            <button type="button" class="preset-btn" data-preset="walkway-4x20">Walkway 4×20 ft</button>
+            <button type="button" class="preset-btn" data-preset="driveway-20x24">Driveway 20×24 ft</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="pv-length">Patio length</label>
+                  <div class="input-wrap">
+                    <input id="pv-length" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pv-width">Patio width</label>
+                  <div class="input-wrap">
+                    <input id="pv-width" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pv-preset">Paver size</label>
+                <select id="pv-preset">
+                  <option value="4:8">4 × 8 in brick (10 × 20 cm)</option>
+                  <option value="6:6">6 × 6 in (15 × 15 cm)</option>
+                  <option value="6:9">6 × 9 in (15 × 23 cm)</option>
+                  <option value="12:12" selected>12 × 12 in (30 × 30 cm)</option>
+                  <option value="12:24">12 × 24 in (30 × 60 cm)</option>
+                  <option value="16:16">16 × 16 in (40 × 40 cm)</option>
+                  <option value="24:24">24 × 24 in (60 × 60 cm)</option>
+                  <option value="custom">Custom size…</option>
+                </select>
+              </div>
+              <div class="field-row" id="pv-custom-row" hidden>
+                <div class="field">
+                  <label for="pv-paver-l">Paver length</label>
+                  <div class="input-wrap">
+                    <input id="pv-paver-l" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off" disabled>
+                    <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pv-paver-w">Paver width</label>
+                  <div class="input-wrap">
+                    <input id="pv-paver-w" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off" disabled>
+                    <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pv-gravel-depth">Crushed gravel base</label>
+                <select id="pv-gravel-depth">
+                  <option value="4" selected>4 in (100 mm) — patios &amp; walkways</option>
+                  <option value="5">5 in (125 mm)</option>
+                  <option value="6">6 in (150 mm) — driveways</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pv-sand-depth">Bedding sand depth</label>
+                <div class="input-wrap">
+                  <input id="pv-sand-depth" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
+                  <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="waste-head">
+                  <label for="pv-waste">Waste factor</label>
+                  <output class="waste-value" data-out="wastePct" for="pv-waste">10%</output>
+                </div>
+                <input id="pv-waste" data-field="waste" type="range" min="0" max="25" step="1" value="10">
+                <div class="waste-scale"><span>0%</span><span>12%</span><span>25%</span></div>
+              </div>
+              <div class="price-block">
+                <p class="price-block-title">Optional: estimate material cost</p>
+                <div class="price-row">
+                  <div class="field">
+                    <label for="pv-price-paver">Price per paver</label>
+                    <div class="input-wrap has-prefix"><span class="input-prefix">$</span>
+                      <input id="pv-price-paver" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 1.25" autocomplete="off">
+                      <span class="unit-suffix">/ pc</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pv-price-gravel">Gravel price per ton</label>
+                    <div class="input-wrap has-prefix"><span class="input-prefix">$</span>
+                      <input id="pv-price-gravel" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 45" autocomplete="off">
+                      <span class="unit-suffix">/ ton</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pv-price-sand">Sand price per cu yd</label>
+                    <div class="input-wrap has-prefix"><span class="input-prefix">$</span>
+                      <input id="pv-price-sand" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 35" autocomplete="off">
+                      <span class="unit-suffix">/ yd³</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pv-price-poly">Polymeric sand per bag</label>
+                    <div class="input-wrap has-prefix"><span class="input-prefix">$</span>
+                      <input id="pv-price-poly" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 30" autocomplete="off">
+                      <span class="unit-suffix">/ bag</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="result-hero">
+                <span class="result-label">Pavers needed (incl. waste)</span>
+                <strong class="result-main" data-out="paversMain">264 pavers</strong>
+                <span class="result-sub" data-out="paversSub">Nominal 12 × 12 in · 264 sq ft incl. 10% waste</span>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><span class="stat-label">Crushed gravel base</span><strong class="stat-value" data-out="gravelYd">3.26 cu yd</strong><span class="stat-sub" data-out="gravelYdSub">2.49 m³</span></div>
+                <div class="stat"><span class="stat-label">Gravel weight</span><strong class="stat-value" data-out="gravelTons">≈ 4.40 tons</strong><span class="stat-sub" data-out="gravelTonsSub">3.99 metric tonnes</span></div>
+                <div class="stat"><span class="stat-label">Bedding sand</span><strong class="stat-value" data-out="sandFt">22.0 cu ft</strong><span class="stat-sub" data-out="sandFtSub">0.815 cu yd</span></div>
+                <div class="stat stat-highlight"><span class="stat-label">Polymeric sand</span><strong class="stat-value" data-out="polyBags">4–5 bags</strong><span class="stat-sub" data-out="polyNote">Based on 60–75 sq ft per bag</span></div>
+              </div>
+              <ul class="break-list">
+                <li><span class="bk-label">Patio area</span><span class="bk-value" data-out="areaMain">240 sq ft</span></li>
+                <li><span class="bk-label">Area incl. waste</span><span class="bk-value" data-out="effectiveArea">264 sq ft</span></li>
+                <li><span class="bk-label">Gravel base volume</span><span class="bk-value" data-out="gravelFt">88.0 cu ft</span></li>
+                <li><span class="bk-label">Bedding sand volume</span><span class="bk-value" data-out="sandYd">0.815 cu yd</span></li>
+                <li><span class="bk-label">Edge restraint</span><span class="bk-value" data-out="edgeFt">64.0 linear ft</span></li>
+                <li><span class="bk-label">Restraint pieces</span><span class="bk-value" data-out="edgePieces">8 × 8 ft pieces (approx.)</span></li>
+              </ul>
+              <div class="cost-box">
+                <span class="cost-label">Estimated material cost</span>
+                <span class="cost-value" data-out="costTotal">—</span>
+                <p class="cost-sub" data-out="costSub">Enter optional unit prices above to estimate material cost.</p>
+              </div>
+              <div class="copy-row">
+                <button type="button" class="btn btn-primary btn-block" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy Shopping List</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- AD-SLOT mobile in-article 320×100 (DISABLED until AdSense approval).
+     Shown below the results card with a 24px gap. Uncomment after approval and place your AdSense unit inside.
+<div class="ad-slot ad-slot-mobile-inline" aria-hidden="true"></div>
+-->
+
+      <article class="article">
+        <h2>Patio materials quick reference</h2>
+        <p>Assumes <strong>12 × 12 in pavers, 4 in compacted gravel base, 1 in bedding sand and 10% waste</strong>. Polymeric sand uses the 60–75 sq ft per bag guide.</p>
+        <div class="table-scroll">
+  <table class="data-table">
+    <caption class="visually-hidden">Paver base materials for common patio sizes with 10% waste, 4 in gravel, 1 in sand and 12 × 12 in pavers</caption>
+    <thead><tr><th scope="col">Patio size</th><th scope="col" class="num">Area (sq ft)</th><th scope="col" class="num">Pavers</th><th scope="col" class="num">Gravel (cu yd)</th><th scope="col" class="num">Gravel (tons)</th><th scope="col" class="num">Bedding sand (cu ft)</th><th scope="col" class="num">Polymeric sand (bags)</th></tr></thead>
+    <tbody>
+      <tr><td>8 × 10 ft</td><td class="num">80</td><td class="num">88</td><td class="num">1.09</td><td class="num">1.47</td><td class="num">7.3</td><td class="num">2</td></tr><tr><td>10 × 10 ft</td><td class="num">100</td><td class="num">110</td><td class="num">1.36</td><td class="num">1.83</td><td class="num">9.2</td><td class="num">2</td></tr><tr><td>12 × 12 ft</td><td class="num">144</td><td class="num">159</td><td class="num">1.96</td><td class="num">2.64</td><td class="num">13.2</td><td class="num">3</td></tr><tr><td>12 × 16 ft</td><td class="num">192</td><td class="num">212</td><td class="num">2.61</td><td class="num">3.52</td><td class="num">17.6</td><td class="num">3–4</td></tr><tr><td>12 × 20 ft</td><td class="num">240</td><td class="num">264</td><td class="num">3.26</td><td class="num">4.40</td><td class="num">22.0</td><td class="num">4–5</td></tr><tr><td>16 × 20 ft</td><td class="num">320</td><td class="num">352</td><td class="num">4.35</td><td class="num">5.87</td><td class="num">29.3</td><td class="num">5–6</td></tr><tr><td>20 × 20 ft</td><td class="num">400</td><td class="num">440</td><td class="num">5.43</td><td class="num">7.33</td><td class="num">36.7</td><td class="num">6–8</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- AD-SLOT desktop in-article 728×90 / responsive (DISABLED until AdSense approval).
+     Sits between the quick reference table and the formula section (28px top margin, reserved height to prevent CLS).
+<div class="ad-slot ad-slot-inline" aria-hidden="true"></div>
+-->
+
+        <h2>How this calculator works</h2>
+        <div class="formula-box">
+  <div class="formula-title">Formulas</div>
+  <div class="fx">Patio area = Length (ft) × Width (ft)</div>
+  <div class="fx">Area with waste = Area × (1 + Waste % ÷ 100)</div>
+  <div class="fx">Pavers = Area with waste ÷ (Paver length × Paver width ÷ 144), rounded up</div>
+  <div class="fx">Gravel base (cu ft) = Area with waste × Gravel depth (in) ÷ 12   ·   cu yd = ÷ 27   ·   tons = cu yd × 1.35</div>
+  <div class="fx">Bedding sand (cu ft) = Area with waste × Sand depth (in) ÷ 12</div>
+  <div class="fx">Polymeric sand bags = Area with waste ÷ 75 to Area with waste ÷ 60, each rounded up   (60–75 sq ft per bag)</div>
+  <div class="fx">Edge restraint = 2 × (Length + Width) linear ft</div>
+</div>
+        <p><strong>Assumptions to check:</strong> paver size is nominal and joint space is ignored (the waste factor covers cuts); gravel figures assume the compacted depth and a crushed-stone weight of about 1.35 US tons per cubic yard; polymeric sand coverage of 60–75 sq ft per bag assumes roughly 1/8 in joints — wider joints or textured pavers use more. Compaction loss is part of the waste factor, so many installers use 10–15% for base material.</p>
+
+        <h2>Worked example</h2>
+        <div class="example-card">
+  <h4>Worked example — 12 × 20 ft patio, 12 × 12 in pavers, 4 in gravel, 1 in sand, 10% waste</h4>
+  <ul class="steps">
+      <li><span>Area: 12 × 20 = 240 sq ft → with 10% waste: <strong>264 sq ft</strong></span></li>
+      <li><span>Pavers: 264 ÷ 1.0 sq ft = <strong>264 pavers</strong></span></li>
+      <li><span>Gravel: 264 × (4 ÷ 12) = 88 cu ft = <strong>3.26 cu yd</strong> ≈ 4.40 tons</span></li>
+      <li><span>Bedding sand: 264 × (1 ÷ 12) = <strong>22 cu ft</strong> = 0.815 cu yd</span></li>
+      <li><span>Polymeric sand: 264 ÷ 75 = 3.52 → 4 bags; 264 ÷ 60 = 4.4 → 5 bags → <strong>4–5 bags</strong></span></li>
+      <li><span>Edge restraint: 2 × (12 + 20) = <strong>64 linear ft</strong> → 8 × 8 ft pieces</span></li>
+  </ul>
+</div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+<details class="faq-item">
+  <summary>How deep should paver base be?</summary>
+  <div class="faq-answer"><p>For patios, walkways and other foot-traffic areas, 4 in of compacted crushed stone is the common minimum. Use 6 in for driveways or where vehicles park, and more over soft or clay soils. Follow the base with 1 in of bedding sand.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How many bags of polymeric sand do I need?</summary>
+  <div class="faq-answer"><p>Most 50 lb bags cover roughly 60–75 sq ft with about 1/8 in joints on standard pavers. Wider joints, deeper joints on thick pavers, or product lost to wetting push you toward the higher bag count. The calculator shows a range using that coverage guide.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How much does a cubic yard of crushed gravel weigh?</summary>
+  <div class="faq-answer"><p>A widely used estimating figure is 1.35 US tons (about 2,700 lb) per cubic yard of crushed stone. Actual weight varies with stone type and moisture content, so confirm with your supplier before ordering by weight.</p></div>
+</details>
+</div>
+
+        <h2>Related calculators</h2>
+        <div class="related-grid">
+<a class="related-card" href="../epoxy-resin/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span>
+  <span><strong>Epoxy Resin Calculator</strong><span class="desc">Total epoxy, exact Part A / Part B for 1:1, 2:1, 3:1 and 4:1 mixes, and how many pour passes you need.</span></span>
+</a>
+<a class="related-card" href="../concrete-bags/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+  <span><strong>Concrete Bag Calculator</strong><span class="desc">Slabs and round fence post holes — 40, 60 and 80 lb bag counts, cubic yards, waste and optional cost.</span></span>
+</a>
+<a class="related-card" href="../mini-split-btu/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>
+  <span><strong>Mini-Split BTU Calculator</strong><span class="desc">Size an AC or heat pump with ceiling height, insulation, sun, climate, kitchen and occupancy corrections.</span></span>
+</a>
+</div>
+      </article>
+    </div>
+    <aside class="tool-sidebar" aria-label="More calculators">
+  <!-- AD-SLOT sidebar 300×600 (DISABLED until AdSense approval — no ad code is loaded today).
+       To enable: uncomment the block below after inserting your approved AdSense unit inside it.
+  <div class="ad-slot ad-slot-sidebar" aria-hidden="true"></div>
+  -->
+  <div class="side-card">
+    <h3>More calculators</h3>
+    <ul class="side-link-list">
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <div class="side-card">
+    <h3>Free &amp; private</h3>
+    <p>No sign-up, no email, no ad scripts. Every calculation runs in your browser.</p>
+    <p><a href="../about/">How we calculate →</a></p>
+  </div>
+</aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+        <p>Free, fast material calculators for contractors and DIYers. Real formulas, built-in waste factors, Imperial and metric — no sign-up.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Calculators</h3>
+        <ul>
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator</a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator</a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>MeasureKit</h3>
+        <ul>
+          <li><a href="../about/">About &amp; methodology</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact &amp; corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MeasureKit. All rights reserved.</p>
+      <p class="footer-disclaimer">Planning estimates only — verify quantities against product labels, supplier guidance and local building codes before ordering.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>

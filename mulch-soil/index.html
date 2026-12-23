@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulch, Topsoil & Gravel Coverage Calculator — MeasureKit</title>
+<meta name="description" content="Convert bed length, width and depth into cubic yards, cubic feet, cubic meters and 2 or 3 cu ft bags of mulch, topsoil or gravel — with waste factor and optional cost.">
+<link rel="canonical" href="https://superrichkils-hash.github.io/measurekit-calculators/mulch-soil/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureKit">
+<meta property="og:title" content="Mulch, Topsoil & Gravel Coverage Calculator — MeasureKit">
+<meta property="og:description" content="Convert bed length, width and depth into cubic yards, cubic feet, cubic meters and 2 or 3 cu ft bags of mulch, topsoil or gravel — with waste factor and optional cost.">
+<meta property="og:url" content="https://superrichkils-hash.github.io/measurekit-calculators/mulch-soil/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mulch, Topsoil & Gravel Coverage Calculator", "url": "https://superrichkils-hash.github.io/measurekit-calculators/mulch-soil/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free mulch, topsoil and gravel coverage calculator: cubic yards, cubic feet, cubic meters and 2 or 3 cu ft bag counts from bed size and depth."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://superrichkils-hash.github.io/measurekit-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Mulch, Topsoil & Gravel Calculator", "item": "https://superrichkils-hash.github.io/measurekit-calculators/mulch-soil/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cubic feet are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "27 cubic feet. One cubic yard is a cube 3 ft × 3 ft × 3 ft, which is why cubic yards are converted by dividing cubic feet by 27."}}, {"@type": "Question", "name": "How deep should mulch be?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 2–4 in, with 3 in a common choice for weed suppression and moisture retention. Spread it evenly and keep mulch 1–2 in away from tree trunks, plant stems and house siding."}}, {"@type": "Question", "name": "How many bags of mulch are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "About 13.5 bags of 2 cu ft (27 ÷ 2) or 9 bags of 3 cu ft (27 ÷ 3). Bag sizes vary by region and brand, so check the bag label for the exact volume."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">All calculators</a>
+<a href="../epoxy-resin/">Epoxy</a>
+<a href="../concrete-bags/">Concrete</a>
+<a href="../paver-base/">Paver base</a>
+<a href="../mini-split-btu/">Mini-split BTU</a>
+<a href="../mulch-soil/" aria-current="page">Mulch &amp; soil</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a href="../about/">About</a>
+<a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container-wide">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Mulch & Soil Calculator</span>
+    </nav>
+    <h1>Mulch, Topsoil & Gravel Coverage Calculator</h1>
+    <p class="page-lead">Enter your bed size and depth to get cubic yards, cubic feet and bags — for mulch, topsoil, compost or gravel.</p>
+  </div>
+</div>
+<div class="container-wide">
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="calc-wrap" aria-label="Mulch coverage calculator">
+        <div class="calc" data-calculator="mulch">
+          <div class="calc-topbar">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" data-unit-btn="imperial" class="is-active" aria-pressed="true">Imperial (ft · in)</button>
+              <button type="button" data-unit-btn="metric" aria-pressed="false">Metric (m · cm)</button>
+            </div>
+            <span class="calc-topnote">Works for mulch, topsoil, compost and gravel</span>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick presets</span>
+            <button type="button" class="preset-btn" data-preset="bed-10x20">10×20 ft Bed (3&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="foundation-3x30">3×30 ft Strip (2&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="play-20x20">Play Area 20×20 ft (4&quot;)</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="field">
+                <span class="field-label">Area input</span>
+                <div class="unit-toggle seg-toggle" role="group" aria-label="Area input method">
+                  <button type="button" data-mode-btn="dims" class="is-active" aria-pressed="true">Length × Width</button>
+                  <button type="button" data-mode-btn="area" aria-pressed="false">Direct area</button>
+                </div>
+              </div>
+              <div id="mu-dims-group">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="mu-length">Length</label>
+                    <div class="input-wrap">
+                      <input id="mu-length" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="mu-width">Width</label>
+                    <div class="input-wrap">
+                      <input id="mu-width" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="20" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="mu-area-group" hidden>
+                <div class="field">
+                  <label for="mu-area">Area</label>
+                  <div class="input-wrap">
+                    <input id="mu-area" data-unit="sqft" type="number" inputmode="decimal" min="0" step="any" value="200" autocomplete="off">
+                    <span class="unit-suffix"><span class="unit-imp">sq ft</span><span class="unit-met">m²</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mu-depth">Depth</label>
+                <div class="input-wrap">
+                  <input id="mu-depth" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="3" autocomplete="off">
+                  <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mu-bag">Bag size</label>
+                <select id="mu-bag">
+                  <option value="2" selected>2 cu ft bag · 56.6 L</option>
+                  <option value="3">3 cu ft bag · 85.0 L</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="waste-head">
+                  <label for="mu-waste">Waste factor</label>
+                  <output class="waste-value" data-out="wastePct" for="mu-waste">10%</output>
+                </div>
+                <input id="mu-waste" data-field="waste" type="range" min="0" max="30" step="1" value="10">
+                <div class="waste-scale"><span>0%</span><span>15%</span><span>30%</span></div>
+              </div>
+              <div class="price-block">
+                <p class="price-block-title">Optional: estimate material cost</p>
+                <div class="field">
+                  <label for="mu-price">Price per bag <span class="hint">optional</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input id="mu-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 4.25" autocomplete="off">
+                    <span class="unit-suffix">/ bag</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="result-hero">
+                <span class="result-label">Bags needed · <span data-out="bagSizeLabel">2 cu ft (56.6 L) bags</span></span>
+                <strong class="result-main" data-out="bagMain">55 bags</strong>
+                <span class="result-sub" data-out="bagSub">Bags needed for 400 sq ft at 3 in deep</span>
+              </div>
+              <div class="part-grid">
+                <div class="part-card">
+                  <span class="part-tag"><span class="part-dot"></span>2 cu ft (56.6 L) bag</span>
+                  <strong class="part-amount" data-out="bags2">55 bags</strong>
+                  <span class="part-sub">27.5 bags = 1 cu yd</span>
+                </div>
+                <div class="part-card part-b">
+                  <span class="part-tag"><span class="part-dot"></span>3 cu ft (85.0 L) bag</span>
+                  <strong class="part-amount" data-out="bags3">37 bags</strong>
+                  <span class="part-sub">9 bags = 1 cu yd</span>
+                </div>
+              </div>
+              <div class="stat-grid">
+                <div class="stat"><span class="stat-label">Cubic yards</span><strong class="stat-value" data-out="cuYd">4.07 cu yd</strong><span class="stat-sub" data-out="cuYdSub">3.11 m³</span></div>
+                <div class="stat"><span class="stat-label">Cubic feet</span><strong class="stat-value" data-out="cuFt">110.0 cu ft</strong><span class="stat-sub" data-out="cuFtSub">3,115 L</span></div>
+                <div class="stat"><span class="stat-label">Cubic meters</span><strong class="stat-value" data-out="cuM">3.11 m³</strong><span class="stat-sub">volume to order</span></div>
+                <div class="stat"><span class="stat-label">Without waste</span><strong class="stat-value" data-out="rawVolume">100.0 cu ft</strong><span class="stat-sub">raw volume</span></div>
+              </div>
+              <div class="cost-box">
+                <span class="cost-label">Estimated material cost</span>
+                <span class="cost-value" data-out="costTotal">—</span>
+                <p class="cost-sub" data-out="costSub">Enter an optional price per bag above to estimate material cost.</p>
+              </div>
+              <div class="copy-row">
+                <button type="button" class="btn btn-primary btn-block" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy Shopping List</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- AD-SLOT mobile in-article 320×100 (DISABLED until AdSense approval).
+     Shown below the results card with a 24px gap. Uncomment after approval and place your AdSense unit inside.
+<div class="ad-slot ad-slot-mobile-inline" aria-hidden="true"></div>
+-->
+
+      <article class="article">
+        <h2>Coverage quick reference</h2>
+        <p>How far one cubic yard or one bag goes at common depths — for mulch, topsoil, compost or gravel.</p>
+        <div class="table-scroll">
+  <table class="data-table">
+    <caption class="visually-hidden">Mulch, topsoil and gravel coverage by depth</caption>
+    <thead><tr><th scope="col">Depth</th><th scope="col" class="num">Sq ft per cubic yard</th><th scope="col" class="num">Sq ft per 2 cu ft bag</th><th scope="col" class="num">Sq ft per 3 cu ft bag</th><th scope="col" class="num">m² per cubic meter</th></tr></thead>
+    <tbody>
+      <tr><td>1 in (2.5 cm)</td><td class="num">324</td><td class="num">24</td><td class="num">36</td><td class="num">39.4</td></tr><tr><td>2 in (5.1 cm)</td><td class="num">162</td><td class="num">12</td><td class="num">18</td><td class="num">19.7</td></tr><tr><td>3 in (7.6 cm)</td><td class="num">108</td><td class="num">8</td><td class="num">12</td><td class="num">13.1</td></tr><tr><td>4 in (10.2 cm)</td><td class="num">81</td><td class="num">6</td><td class="num">9</td><td class="num">9.8</td></tr><tr><td>6 in (15.2 cm)</td><td class="num">54</td><td class="num">4</td><td class="num">6</td><td class="num">6.6</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- AD-SLOT desktop in-article 728×90 / responsive (DISABLED until AdSense approval).
+     Sits between the quick reference table and the formula section (28px top margin, reserved height to prevent CLS).
+<div class="ad-slot ad-slot-inline" aria-hidden="true"></div>
+-->
+
+        <h2>How this calculator works</h2>
+        <div class="formula-box">
+  <div class="formula-title">Formulas</div>
+  <div class="fx">Cubic feet = Area (sq ft) × Depth (in) ÷ 12</div>
+  <div class="fx">Cubic yards = Cubic feet ÷ 27</div>
+  <div class="fx">Cubic meters = Cubic feet × 0.02832   (or Area m² × Depth m)</div>
+  <div class="fx">With waste = Volume × (1 + Waste % ÷ 100)</div>
+  <div class="fx">Bags = Cubic feet with waste ÷ bag size, rounded up   2 cu ft = 56.6 L · 3 cu ft = 85.0 L</div>
+</div>
+        <p>One cubic yard is 27 cubic feet — a cube 3 ft on each side. Bags are sold by volume, so the bag count is simply the total volume with waste divided by the bag size, rounded up to the next whole bag.</p>
+
+        <h2>Worked example</h2>
+        <div class="example-card">
+  <h4>Worked example — 40 × 10 ft bed, 3 in deep, 10% waste</h4>
+  <ul class="steps">
+      <li><span>Area: 40 × 10 = 400 sq ft</span></li>
+      <li><span>Volume: 400 × (3 ÷ 12) = <strong>100 cu ft</strong> = 3.70 cu yd</span></li>
+      <li><span>With 10% waste: <strong>110 cu ft</strong> = 4.07 cu yd = 3.11 m³</span></li>
+      <li><span>Bags: 110 ÷ 2 = <strong>55 bags</strong> of 2 cu ft · 110 ÷ 3 = 36.7 → <strong>37 bags</strong> of 3 cu ft</span></li>
+  </ul>
+</div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+<details class="faq-item">
+  <summary>How many cubic feet are in a cubic yard?</summary>
+  <div class="faq-answer"><p>27 cubic feet. One cubic yard is a cube 3 ft × 3 ft × 3 ft, which is why cubic yards are converted by dividing cubic feet by 27.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How deep should mulch be?</summary>
+  <div class="faq-answer"><p>Usually 2–4 in, with 3 in a common choice for weed suppression and moisture retention. Spread it evenly and keep mulch 1–2 in away from tree trunks, plant stems and house siding.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How many bags of mulch are in a cubic yard?</summary>
+  <div class="faq-answer"><p>About 13.5 bags of 2 cu ft (27 ÷ 2) or 9 bags of 3 cu ft (27 ÷ 3). Bag sizes vary by region and brand, so check the bag label for the exact volume.</p></div>
+</details>
+</div>
+
+        <h2>Related calculators</h2>
+        <div class="related-grid">
+<a class="related-card" href="../epoxy-resin/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span>
+  <span><strong>Epoxy Resin Calculator</strong><span class="desc">Total epoxy, exact Part A / Part B for 1:1, 2:1, 3:1 and 4:1 mixes, and how many pour passes you need.</span></span>
+</a>
+<a class="related-card" href="../concrete-bags/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
+  <span><strong>Concrete Bag Calculator</strong><span class="desc">Slabs and round fence post holes — 40, 60 and 80 lb bag counts, cubic yards, waste and optional cost.</span></span>
+</a>
+<a class="related-card" href="../paver-base/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg></span>
+  <span><strong>Paver Base, Sand &amp; Gravel</strong><span class="desc">Crushed gravel base in cu yd and tons, 1 in bedding sand, polymeric sand bags and edge restraint.</span></span>
+</a>
+</div>
+      </article>
+    </div>
+    <aside class="tool-sidebar" aria-label="More calculators">
+  <!-- AD-SLOT sidebar 300×600 (DISABLED until AdSense approval — no ad code is loaded today).
+       To enable: uncomment the block below after inserting your approved AdSense unit inside it.
+  <div class="ad-slot ad-slot-sidebar" aria-hidden="true"></div>
+  -->
+  <div class="side-card">
+    <h3>More calculators</h3>
+    <ul class="side-link-list">
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <div class="side-card">
+    <h3>Free &amp; private</h3>
+    <p>No sign-up, no email, no ad scripts. Every calculation runs in your browser.</p>
+    <p><a href="../about/">How we calculate →</a></p>
+  </div>
+</aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+        <p>Free, fast material calculators for contractors and DIYers. Real formulas, built-in waste factors, Imperial and metric — no sign-up.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Calculators</h3>
+        <ul>
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator</a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator</a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>MeasureKit</h3>
+        <ul>
+          <li><a href="../about/">About &amp; methodology</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact &amp; corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MeasureKit. All rights reserved.</p>
+      <p class="footer-disclaimer">Planning estimates only — verify quantities against product labels, supplier guidance and local building codes before ordering.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>

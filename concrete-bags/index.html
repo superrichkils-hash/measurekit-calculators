@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Bag Calculator — Slabs & Fence Post Holes — MeasureKit</title>
+<meta name="description" content="Calculate how many 40, 60 or 80 lb bags of concrete you need for a slab or fence post hole, plus cubic yards, cubic feet, waste factor and optional material cost.">
+<link rel="canonical" href="https://superrichkils-hash.github.io/measurekit-calculators/concrete-bags/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeasureKit">
+<meta property="og:title" content="Concrete Bag Calculator — Slabs & Fence Post Holes — MeasureKit">
+<meta property="og:description" content="Calculate how many 40, 60 or 80 lb bags of concrete you need for a slab or fence post hole, plus cubic yards, cubic feet, waste factor and optional material cost.">
+<meta property="og:url" content="https://superrichkils-hash.github.io/measurekit-calculators/concrete-bags/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Bag Calculator", "url": "https://superrichkils-hash.github.io/measurekit-calculators/concrete-bags/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (browser-based)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free concrete bag calculator for rectangular slabs and round fence post holes: 40, 60 and 80 lb bag counts, cubic yards, waste factor and optional cost."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://superrichkils-hash.github.io/measurekit-calculators/"}, {"@type": "ListItem", "position": 2, "name": "Concrete Bag Calculator", "item": "https://superrichkils-hash.github.io/measurekit-calculators/concrete-bags/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of concrete are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "You need about 45 bags of 80 lb concrete (27 ÷ 0.60), 60 bags of 60 lb, or 90 bags of 40 lb to make one cubic yard. Bag yields vary slightly by brand, so check the label — and order a little extra rather than running short mid-pour."}}, {"@type": "Question", "name": "How many bags of concrete do I need for a fence post?", "acceptedAnswer": {"@type": "Answer", "text": "A 12 in diameter × 36 in deep hole holds about 2.36 cu ft — roughly 4 × 80 lb bags before deducting the post. A 3.5 in post set 30 in deep takes up about 0.21 cu ft, leaving 2.14 cu ft per hole (about 3.9 × 80 lb bags with 10% waste). Enter your hole diameter, depth and post size above for the exact count."}}, {"@type": "Question", "name": "Should I add a waste factor for concrete?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A 5–10% waste factor covers spillage, uneven subgrade and slight overdig. Running out mid-pour creates a cold joint, so it is better to have a spare bag. This calculator defaults to 10%, which you can lower or raise with the slider."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container-wide header-inner">
+    <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../">All calculators</a>
+<a href="../epoxy-resin/">Epoxy</a>
+<a href="../concrete-bags/" aria-current="page">Concrete</a>
+<a href="../paver-base/">Paver base</a>
+<a href="../mini-split-btu/">Mini-split BTU</a>
+<a href="../mulch-soil/">Mulch &amp; soil</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a href="../about/">About</a>
+<a href="../contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container-wide">
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Concrete Bag Calculator</span>
+    </nav>
+    <h1>Concrete Bag Calculator</h1>
+    <p class="page-lead">Get bag counts for a rectangular slab or round fence post hole — in 40, 60 or 80 lb bags, ready to buy.</p>
+  </div>
+</div>
+<div class="container-wide">
+  <div class="tool-layout">
+    <div class="tool-main">
+      <section class="calc-wrap" aria-label="Concrete bag calculator">
+        <div class="calc" data-calculator="concrete">
+          <div class="calc-topbar">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" data-unit-btn="imperial" class="is-active" aria-pressed="true">Imperial (ft · in)</button>
+              <button type="button" data-unit-btn="metric" aria-pressed="false">Metric (m · cm)</button>
+            </div>
+            <span class="calc-topnote">Standard yields: 40 lb = 0.30 · 60 lb = 0.45 · 80 lb = 0.60 cu ft</span>
+          </div>
+          <div class="preset-bar">
+            <span class="preset-label">Quick presets</span>
+            <button type="button" class="preset-btn" data-preset="slab-10x10">10×10 ft Slab (4&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="patio-12x16">12×16 ft Patio (4&quot;)</button>
+            <button type="button" class="preset-btn" data-preset="post-4x4">4×4 Fence Post (24&quot; deep)</button>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-form">
+              <div class="tabs" role="tablist" aria-label="Concrete shape">
+                <button type="button" role="tab" id="tab-slab" aria-selected="true" aria-controls="panel-slab" data-tab="slab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg> Rectangular Slab</button>
+                <button type="button" role="tab" id="tab-post" aria-selected="false" aria-controls="panel-post" data-tab="post" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg> Round Post Hole</button>
+              </div>
+              <div id="panel-slab" role="tabpanel" aria-labelledby="tab-slab" data-panel="slab">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cc-slab-length">Length</label>
+                    <div class="input-wrap">
+                      <input id="cc-slab-length" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cc-slab-width">Width</label>
+                    <div class="input-wrap">
+                      <input id="cc-slab-width" data-unit="ft" type="number" inputmode="decimal" min="0" step="any" value="10" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">ft</span><span class="unit-met">m</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cc-slab-thickness">Thickness</label>
+                    <div class="input-wrap">
+                      <input id="cc-slab-thickness" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="4" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cc-slab-bag">Bag size</label>
+                  <select id="cc-slab-bag">
+                    <option value="40">40 lb bag · 0.30 cu ft (8.5 L)</option>
+                    <option value="60">60 lb bag · 0.45 cu ft (12.7 L)</option>
+                    <option value="80" selected>80 lb bag · 0.60 cu ft (17.0 L)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="panel-post" role="tabpanel" aria-labelledby="tab-post" data-panel="post" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cc-post-diameter">Hole diameter</label>
+                    <div class="input-wrap">
+                      <input id="cc-post-diameter" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="12" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cc-post-depth">Hole depth</label>
+                    <div class="input-wrap">
+                      <input id="cc-post-depth" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="36" autocomplete="off">
+                      <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="cc-post-count">Number of holes</label>
+                    <input id="cc-post-count" type="number" inputmode="decimal" min="1" step="1" value="4" autocomplete="off">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cc-post-bag">Bag size</label>
+                  <select id="cc-post-bag">
+                    <option value="40">40 lb bag · 0.30 cu ft (8.5 L)</option>
+                    <option value="60">60 lb bag · 0.45 cu ft (12.7 L)</option>
+                    <option value="80" selected>80 lb bag · 0.60 cu ft (17.0 L)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-check">
+                    <input type="checkbox" id="cc-deduct" checked>
+                    <label for="cc-deduct">Deduct the post volume from the hole
+                      <span class="hint">Subtracts the volume the post occupies inside the hole.</span>
+                    </label>
+                  </div>
+                </div>
+                <div id="cc-post-detail">
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="cc-post-width">Post width <span class="hint">actual size</span></label>
+                      <div class="input-wrap">
+                        <input id="cc-post-width" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="3.5" autocomplete="off">
+                        <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="cc-post-embed">Post depth in hole</label>
+                      <div class="input-wrap">
+                        <input id="cc-post-embed" data-unit="in" type="number" inputmode="decimal" min="0" step="any" value="30" autocomplete="off">
+                        <span class="unit-suffix"><span class="unit-imp">in</span><span class="unit-met">cm</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <div class="waste-head">
+                  <label for="cc-waste">Waste factor</label>
+                  <output class="waste-value" data-out="wastePct" for="cc-waste">10%</output>
+                </div>
+                <input id="cc-waste" data-field="waste" type="range" min="0" max="30" step="1" value="10">
+                <div class="waste-scale"><span>0%</span><span>15%</span><span>30%</span></div>
+              </div>
+              <div class="price-block">
+                <p class="price-block-title">Optional: estimate material cost</p>
+                <div class="field">
+                  <label for="cc-price">Price per bag <span class="hint">optional</span></label>
+                  <div class="input-wrap has-prefix">
+                    <span class="input-prefix">$</span>
+                    <input id="cc-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 6.50" autocomplete="off">
+                    <span class="unit-suffix">/ bag</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div data-panel="slab">
+                <div class="result-hero">
+                  <span class="result-label">Bags needed — rectangular slab</span>
+                  <strong class="result-main" data-out="slab-bags-main">62 bags</strong>
+                  <span class="result-sub" data-out="slab-bags-sub">80 lb bags · 36.67 cu ft total including 10% waste</span>
+                </div>
+                <div class="stat-grid">
+                  <div class="stat"><span class="stat-label">Cubic yards</span><strong class="stat-value" data-out="slab-cuyd">1.36</strong><span class="stat-sub" data-out="slab-cuyd-sub">1.04 m³</span></div>
+                  <div class="stat"><span class="stat-label">Cubic feet</span><strong class="stat-value" data-out="slab-cuft">36.67</strong><span class="stat-sub" data-out="slab-cuft-sub">1,038 L</span></div>
+                  <div class="stat"><span class="stat-label">Cubic meters</span><strong class="stat-value" data-out="slab-cum">1.04</strong><span class="stat-sub">volume to order</span></div>
+                  <div class="stat"><span class="stat-label">Without waste</span><strong class="stat-value" data-out="slab-raw">33.33 cu ft</strong><span class="stat-sub">raw volume</span></div>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th scope="col">Bag size</th><th scope="col" class="num">Yield per bag</th><th scope="col" class="num">Bags needed</th></tr></thead>
+                    <tbody>
+                      <tr data-bag-row="slab-40"><td>40 lb</td><td class="num">0.30 cu ft</td><td class="num" data-out="slab-bags-40">123</td></tr>
+                      <tr data-bag-row="slab-60"><td>60 lb</td><td class="num">0.45 cu ft</td><td class="num" data-out="slab-bags-60">82</td></tr>
+                      <tr data-bag-row="slab-80" class="is-selected"><td>80 lb</td><td class="num">0.60 cu ft</td><td class="num" data-out="slab-bags-80">62</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div data-panel="post" hidden>
+                <div class="result-hero">
+                  <span class="result-label">Bags needed — round post holes</span>
+                  <strong class="result-main" data-out="post-bags-main">16 bags</strong>
+                  <span class="result-sub" data-out="post-bags-sub">80 lb bags · 9.43 cu ft total including 10% waste</span>
+                </div>
+                <div class="stat-grid">
+                  <div class="stat"><span class="stat-label">Cubic yards</span><strong class="stat-value" data-out="post-cuyd">0.35</strong><span class="stat-sub" data-out="post-cuyd-sub">0.27 m³</span></div>
+                  <div class="stat"><span class="stat-label">Cubic feet</span><strong class="stat-value" data-out="post-cuft">9.43</strong><span class="stat-sub" data-out="post-cuft-sub">267 L</span></div>
+                  <div class="stat"><span class="stat-label">Cubic meters</span><strong class="stat-value" data-out="post-cum">0.27</strong><span class="stat-sub">volume to order</span></div>
+                  <div class="stat"><span class="stat-label">Without waste</span><strong class="stat-value" data-out="post-raw">8.57 cu ft</strong><span class="stat-sub">raw volume</span></div>
+                </div>
+                <ul class="break-list">
+                  <li><span class="bk-label">Hole volume (each)</span><span class="bk-value" data-out="post-hole-gross">2.36 cu ft</span></li>
+                  <li><span class="bk-label">Post volume deducted (each)</span><span class="bk-value" data-out="post-deducted">0.21 cu ft</span></li>
+                  <li class="bk-total"><span class="bk-label">Net concrete per hole</span><span class="bk-value" data-out="post-per-hole">2.14 cu ft</span></li>
+                </ul>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th scope="col">Bag size</th><th scope="col" class="num">Yield per bag</th><th scope="col" class="num">Bags needed</th></tr></thead>
+                    <tbody>
+                      <tr data-bag-row="post-40"><td>40 lb</td><td class="num">0.30 cu ft</td><td class="num" data-out="post-bags-40">32</td></tr>
+                      <tr data-bag-row="post-60"><td>60 lb</td><td class="num">0.45 cu ft</td><td class="num" data-out="post-bags-60">21</td></tr>
+                      <tr data-bag-row="post-80" class="is-selected"><td>80 lb</td><td class="num">0.60 cu ft</td><td class="num" data-out="post-bags-80">16</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="cost-box">
+                <span class="cost-label" data-out="costLabel">Estimated concrete cost (slab)</span>
+                <span class="cost-value" data-out="costTotal">—</span>
+                <p class="cost-sub" data-out="costSub">Enter an optional price per bag above to estimate material cost.</p>
+              </div>
+              <div class="copy-row">
+                <button type="button" class="btn btn-primary btn-block" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy Shopping List</button>
+                <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Always confirm local building codes, frost depth, footing dimensions and structural requirements with your local building department or a qualified contractor before pouring.</span></p>
+      </section>
+      <!-- AD-SLOT mobile in-article 320×100 (DISABLED until AdSense approval).
+     Shown below the results card with a 24px gap. Uncomment after approval and place your AdSense unit inside.
+<div class="ad-slot ad-slot-mobile-inline" aria-hidden="true"></div>
+-->
+
+      <article class="article">
+        <h2>Concrete bag quick reference</h2>
+        <p>Common slabs and post holes, with a <strong>10% waste factor</strong> included. Post hole rows do not deduct the post volume.</p>
+        <div class="table-scroll">
+  <table class="data-table">
+    <caption class="visually-hidden">Concrete bag counts for common slabs and post holes, including 10% waste</caption>
+    <thead><tr><th scope="col">Project</th><th scope="col" class="num">Volume (cu ft)</th><th scope="col" class="num">Cubic yards</th><th scope="col" class="num">40 lb bags</th><th scope="col" class="num">60 lb bags</th><th scope="col" class="num">80 lb bags</th></tr></thead>
+    <tbody>
+      <tr><td>Slab 10 × 10 ft, 4 in</td><td class="num">36.7</td><td class="num">1.36</td><td class="num">123</td><td class="num">82</td><td class="num">62</td></tr><tr><td>Slab 12 × 12 ft, 4 in</td><td class="num">52.8</td><td class="num">1.96</td><td class="num">176</td><td class="num">118</td><td class="num">88</td></tr><tr><td>Slab 12 × 16 ft, 4 in</td><td class="num">70.4</td><td class="num">2.61</td><td class="num">235</td><td class="num">157</td><td class="num">118</td></tr><tr><td>Slab 20 × 20 ft, 4 in</td><td class="num">146.7</td><td class="num">5.43</td><td class="num">489</td><td class="num">326</td><td class="num">245</td></tr><tr><td>Slab 10 × 20 ft, 6 in</td><td class="num">110.0</td><td class="num">4.07</td><td class="num">367</td><td class="num">245</td><td class="num">184</td></tr><tr><td>Post hole 8 in dia × 24 in deep</td><td class="num">0.77</td><td class="num">0.03</td><td class="num">3</td><td class="num">2</td><td class="num">2</td></tr><tr><td>Post hole 10 in dia × 30 in deep</td><td class="num">1.50</td><td class="num">0.06</td><td class="num">5</td><td class="num">4</td><td class="num">3</td></tr><tr><td>Post hole 12 in dia × 36 in deep</td><td class="num">2.59</td><td class="num">0.10</td><td class="num">9</td><td class="num">6</td><td class="num">5</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- AD-SLOT desktop in-article 728×90 / responsive (DISABLED until AdSense approval).
+     Sits between the quick reference table and the formula section (28px top margin, reserved height to prevent CLS).
+<div class="ad-slot ad-slot-inline" aria-hidden="true"></div>
+-->
+
+        <h2>How this calculator works</h2>
+        <div class="formula-box">
+  <div class="formula-title">Formulas</div>
+  <div class="fx">Slab volume (cu ft) = Length (ft) × Width (ft) × Thickness (in) ÷ 12</div>
+  <div class="fx">Round hole (cu ft) = π × (Diameter ÷ 2)² × Depth ÷ 1,728</div>
+  <div class="fx">Post volume (cu ft) = Post width (in)² × Embed depth (in) ÷ 1,728</div>
+  <div class="fx">Total with waste = (Net volume per hole × Number of holes) × (1 + Waste % ÷ 100)</div>
+  <div class="fx">Bags = Total cu ft ÷ bag yield, rounded up   40 lb = 0.30 · 60 lb = 0.45 · 80 lb = 0.60 cu ft</div>
+  <div class="fx">Cubic yards = cu ft ÷ 27   ·   Cubic meters = cu ft × 0.02832</div>
+</div>
+        <p>The bag yields above (40 lb ≈ 0.30 cu ft, 60 lb ≈ 0.45 cu ft, 80 lb ≈ 0.60 cu ft) are the widely quoted standard yields. Manufacturers sometimes list slightly different coverage (for example 0.60–0.67 cu ft for an 80 lb bag), so <strong>check the bag you plan to buy</strong> — and when in doubt, buy one extra bag.</p>
+
+        <h2>Worked example</h2>
+        <div class="example-card">
+  <h4>Worked example — 10 × 10 ft slab, 4 in thick, 80 lb bags, 10% waste</h4>
+  <ul class="steps">
+      <li><span>Raw volume: 10 × 10 × (4 ÷ 12) = <strong>33.33 cu ft</strong></span></li>
+      <li><span>With 10% waste: 33.33 × 1.10 = <strong>36.67 cu ft</strong> = 1.36 cu yd</span></li>
+      <li><span>80 lb bags: 36.67 ÷ 0.60 = 61.1 → <strong>62 bags</strong></span></li>
+      <li><span>Same slab in other sizes: 40 lb → 123 bags · 60 lb → 82 bags</span></li>
+  </ul>
+</div>
+        <div class="example-card">
+  <h4>Worked example — Four 12 in × 36 in fence post holes, 3.5 in post embedded 30 in, 80 lb bags, 10% waste</h4>
+  <ul class="steps">
+      <li><span>Hole volume: π × 6² × 36 ÷ 1,728 = <strong>2.356 cu ft</strong> each</span></li>
+      <li><span>Post volume: 3.5 × 3.5 × 30 ÷ 1,728 = <strong>0.213 cu ft</strong> each — net 2.143 cu ft per hole</span></li>
+      <li><span>Four holes with 10% waste: 2.143 × 4 × 1.10 = <strong>9.43 cu ft</strong></span></li>
+      <li><span>80 lb bags: 9.43 ÷ 0.60 = 15.7 → <strong>16 bags</strong></span></li>
+  </ul>
+</div>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+<details class="faq-item">
+  <summary>How many bags of concrete are in a cubic yard?</summary>
+  <div class="faq-answer"><p>You need about 45 bags of 80 lb concrete (27 ÷ 0.60), 60 bags of 60 lb, or 90 bags of 40 lb to make one cubic yard. Bag yields vary slightly by brand, so check the label — and order a little extra rather than running short mid-pour.</p></div>
+</details>
+<details class="faq-item">
+  <summary>How many bags of concrete do I need for a fence post?</summary>
+  <div class="faq-answer"><p>A 12 in diameter × 36 in deep hole holds about 2.36 cu ft — roughly 4 × 80 lb bags before deducting the post. A 3.5 in post set 30 in deep takes up about 0.21 cu ft, leaving 2.14 cu ft per hole (about 3.9 × 80 lb bags with 10% waste). Enter your hole diameter, depth and post size above for the exact count.</p></div>
+</details>
+<details class="faq-item">
+  <summary>Should I add a waste factor for concrete?</summary>
+  <div class="faq-answer"><p>Yes. A 5–10% waste factor covers spillage, uneven subgrade and slight overdig. Running out mid-pour creates a cold joint, so it is better to have a spare bag. This calculator defaults to 10%, which you can lower or raise with the slider.</p></div>
+</details>
+</div>
+
+        <h2>Related calculators</h2>
+        <div class="related-grid">
+<a class="related-card" href="../epoxy-resin/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span>
+  <span><strong>Epoxy Resin Calculator</strong><span class="desc">Total epoxy, exact Part A / Part B for 1:1, 2:1, 3:1 and 4:1 mixes, and how many pour passes you need.</span></span>
+</a>
+<a class="related-card" href="../paver-base/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg></span>
+  <span><strong>Paver Base, Sand &amp; Gravel</strong><span class="desc">Crushed gravel base in cu yd and tons, 1 in bedding sand, polymeric sand bags and edge restraint.</span></span>
+</a>
+<a class="related-card" href="../mini-split-btu/">
+  <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></svg></span>
+  <span><strong>Mini-Split BTU Calculator</strong><span class="desc">Size an AC or heat pump with ceiling height, insulation, sun, climate, kitchen and occupancy corrections.</span></span>
+</a>
+</div>
+      </article>
+    </div>
+    <aside class="tool-sidebar" aria-label="More calculators">
+  <!-- AD-SLOT sidebar 300×600 (DISABLED until AdSense approval — no ad code is loaded today).
+       To enable: uncomment the block below after inserting your approved AdSense unit inside it.
+  <div class="ad-slot ad-slot-sidebar" aria-hidden="true"></div>
+  -->
+  <div class="side-card">
+    <h3>More calculators</h3>
+    <ul class="side-link-list">
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator <span aria-hidden="true">→</span></a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+  <div class="side-card">
+    <h3>Free &amp; private</h3>
+    <p>No sign-up, no email, no ad scripts. Every calculation runs in your browser.</p>
+    <p><a href="../about/">How we calculate →</a></p>
+  </div>
+</aside>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
+        <p>Free, fast material calculators for contractors and DIYers. Real formulas, built-in waste factors, Imperial and metric — no sign-up.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Calculators</h3>
+        <ul>
+        <li><a href="../epoxy-resin/">Epoxy Resin Calculator</a></li>
+        <li><a href="../concrete-bags/">Concrete Bag Calculator</a></li>
+        <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
+        <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
+        <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>MeasureKit</h3>
+        <ul>
+          <li><a href="../about/">About &amp; methodology</a></li>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../contact/">Contact &amp; corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MeasureKit. All rights reserved.</p>
+      <p class="footer-disclaimer">Planning estimates only — verify quantities against product labels, supplier guidance and local building codes before ordering.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/calculators.js" defer></script>
+</body>
+</html>
