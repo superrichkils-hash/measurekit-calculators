@@ -105,7 +105,7 @@ li { margin-bottom: .4em; }
 .logo-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .logo-amber { color: var(--amber-600); }
 
-.nav { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-left: auto; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; border-radius: 8px; white-space: nowrap;
@@ -115,14 +115,53 @@ li { margin-bottom: .4em; }
 .nav a[aria-current="page"] { color: var(--amber-800); background: var(--amber-50); }
 .nav-sep { width: 1px; height: 20px; background: var(--slate-200); margin: 0 6px; flex-shrink: 0; }
 
+/* Compact calculators dropdown (keeps the single-row header at 56px) */
+.nav-drop { position: relative; }
+.nav-drop summary {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 11px; border-radius: 8px;
+  color: var(--slate-600); font-size: .9rem; font-weight: 600; white-space: nowrap; cursor: pointer; list-style: none;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.nav-drop summary::-webkit-details-marker { display: none; }
+.nav-drop summary::marker { content: ""; }
+.nav-drop summary:hover { color: var(--slate-900); background: var(--slate-100); }
+.nav-drop summary svg { width: 14px; height: 14px; flex-shrink: 0; transition: transform .15s ease; }
+.nav-drop[open] summary { color: var(--slate-900); background: var(--slate-100); }
+.nav-drop[open] summary svg { transform: rotate(180deg); }
+.nav-drop summary.has-current { color: var(--amber-800); background: var(--amber-50); }
+.nav-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  width: min(560px, calc(100vw - 24px)); background: #fff; border: 1px solid var(--slate-200);
+  border-radius: 14px; box-shadow: var(--shadow-lg); padding: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px;
+}
+.nav-menu-col { display: flex; flex-direction: column; min-width: 0; }
+.nav-menu-title { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; color: var(--slate-500); padding: 8px 10px 4px; }
+.nav-menu a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; white-space: nowrap;
+  color: var(--slate-700); text-decoration: none; font-size: .9rem; font-weight: 600;
+}
+.nav-menu a:hover { background: var(--slate-100); color: var(--slate-900); }
+.nav-menu a[aria-current="page"] { background: var(--amber-50); color: var(--amber-800); }
+
 /* Slim single-row header on phones (56px tall) */
 @media (max-width: 820px) {
   .header-inner { gap: 10px; height: 55px; padding-left: 14px; padding-right: 14px; }
   .logo { font-size: 1.06rem; gap: 7px; }
   .logo-mark { width: 26px; height: 26px; }
-  .nav { flex: 1; justify-content: flex-start; margin-left: 0; min-width: 0; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%); mask-image: linear-gradient(to right, #000 88%, transparent 100%); }
-  .nav a { padding: 0 9px; font-size: .82rem; }
+  .nav { flex: 1; justify-content: flex-end; margin-left: 0; min-width: 0; }
+  .nav a, .nav-drop summary { padding: 0 9px; font-size: .82rem; }
   .nav-sep { display: none; }
+  .nav a.nav-aux { display: none; }
+  .nav-menu {
+    position: fixed; top: 60px; left: 10px; right: 10px; width: auto; max-height: calc(100vh - 72px); overflow-y: auto;
+  }
+}
+@media (max-width: 480px) {
+  .nav a.nav-home { display: none; }
+  .nav-menu { grid-template-columns: 1fr 1fr; gap: 2px 6px; padding: 8px; }
+  .nav-menu a { font-size: .84rem; padding: 0 8px; }
+  .nav-menu-title { padding: 6px 8px 2px; }
 }
 
 /* ---------- Buttons ---------- */

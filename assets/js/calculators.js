@@ -28,7 +28,27 @@
     TABLETOP_MAX_IN: 0.125,       // 1/8 in per pour (coating epoxy)
     DEEP_POUR_MAX_IN: 0.5,        // 1/2 in per pour (deep-pour casting epoxy)
     POLYMERIC_MIN_SQFT: 60,       // conservative bag coverage
-    POLYMERIC_MAX_SQFT: 75        // optimistic bag coverage
+    POLYMERIC_MAX_SQFT: 75,       // optimistic bag coverage
+    // Phase 2 constants
+    THINSET_COVERAGE: { '1/4x1/4': 90, '1/4x3/8': 70, '1/2x1/2': 45 }, // sq ft per 50 lb bag (industry range midpoints)
+    THINSET_BACKBUTTER_FACTOR: 1.20,   // +20% mortar when back-buttering the tile
+    THINSET_WATER_QT_PER_BAG: 5.5,     // typical 5-6 qt of water per 50 lb bag
+    QT_TO_L: 0.946352946,
+    GROUT_LB_PER_CUFT: 100,            // dry grout density (MAPEI chart ~1.6 kg/L = 99.9 lb/cu ft)
+    CUIN_PER_GAL: 231,                 // 1 US gallon = 231 cu in
+    INSULATION_MATERIALS: {
+      cellulose: { label: 'Cellulose', rPerInch: 3.7, bagLb: 25, sqftRPerBag: 720 },
+      fiberglass: { label: 'Fiberglass', rPerInch: 2.5, bagLb: 25, sqftRPerBag: 840 }
+    },
+    GRAVEL_50LB_BAG_CUFT: 0.5,         // a 50 lb bag of crushed stone is about 0.5 cu ft
+    FABRIC_ROLL_3X50_SQFT: 150,        // 3 ft x 50 ft roll
+    FABRIC_ROLL_4X100_SQFT: 400,       // 4 ft x 100 ft roll
+    FABRIC_OVERLAP_IN: 12,             // 6 in overlap on each side of the trench
+    PIPE_STICK_FT: 10,                 // perforated pipe sold in 10 ft sticks
+    WALL_BLOCKS: { '12x4': { l: 12, h: 4 }, '16x6': { l: 16, h: 6 }, '18x6': { l: 18, h: 6 } },
+    WALL_BACKFILL_WIDTH_FT: 1,         // 12 in drainage gravel column behind the wall
+    ADHESIVE_10OZ_BLOCKS: 12,          // one 10 oz tube bonds about 12 blocks
+    ADHESIVE_28OZ_BLOCKS: 34           // one 28 oz tube bonds about 34 blocks
   };
 
   var CUIN_PER_CUFT = 1728;
@@ -222,6 +242,175 @@
     };
   }
 
+  function calcThinset(i) {
+    var area = Math.max(0, i.areaSqFt || 0);
+    var coverage = C.THINSET_COVERAGE[i.notch] || C.THINSET_COVERAGE['1/4x3/8'];
+    var bb = !!i.backButter;
+    var bbArea = area * (bb ? C.THINSET_BACKBUTTER_FACTOR : 1);
+    var effectiveArea = bbArea * (1 + (i.wastePct || 0) / 100);
+    var bags = coverage > 0 ? ceilSafe(effectiveArea / coverage) : 0;
+    var waterQt = bags * C.THINSET_WATER_QT_PER_BAG;
+    return {
+      areaSqFt: area,
+      areaSqm: area * C.SQFT_TO_SQM,
+      notch: i.notch,
+      coveragePerBag: coverage,
+      backButter: bb,
+      backButterAreaSqFt: bbArea,
+      effectiveAreaSqFt: effectiveArea,
+      effectiveAreaSqm: effectiveArea * C.SQFT_TO_SQM,
+      bags: bags,
+      coverageBoughtSqFt: bags * coverage,
+      waterQt: waterQt,
+      waterGal: waterQt / 4,
+      waterL: waterQt * C.QT_TO_L
+    };
+  }
+
+  function calcTileGrout(i) {
+    var area = Math.max(0, i.areaSqFt || 0);
+    var L = Math.max(0, i.tileLIn || 0), W = Math.max(0, i.tileWIn || 0);
+    var T = Math.max(0, i.tileThickIn || 0), J = Math.max(0, i.jointIn || 0);
+    // Joint volume per sq ft (cu in) = (L + W) / (L x W) x T x J x 144
+    var lbPerSqFt = (L > 0 && W > 0) ? ((L + W) / (L * W)) * T * J * C.GROUT_LB_PER_CUFT / 12 : 0;
+    var jointVolCuInPerSqFt = lbPerSqFt * CUIN_PER_CUFT / C.GROUT_LB_PER_CUFT;
+    var rawLb = area * lbPerSqFt;
+    var totalLb = rawLb * (1 + (i.wastePct || 0) / 100);
+    var lbPerGal = C.GROUT_LB_PER_CUFT * C.CUIN_PER_GAL / CUIN_PER_CUFT; // ~13.37 lb per 1 gal tub
+    var premixGal = totalLb / lbPerGal;
+    return {
+      areaSqFt: area,
+      areaSqm: area * C.SQFT_TO_SQM,
+      tileLIn: L, tileWIn: W, tileThickIn: T, jointIn: J,
+      lbPerSqFt: lbPerSqFt,
+      jointVolCuInPerSqFt: jointVolCuInPerSqFt,
+      rawLb: rawLb,
+      totalLb: totalLb,
+      totalKg: totalLb * 0.45359237,
+      bags10: ceilSafe(totalLb / 10),
+      bags25: ceilSafe(totalLb / 25),
+      premixGal: premixGal,
+      premixTubs: ceilSafe(premixGal),
+      coveragePerGal: lbPerSqFt > 0 ? lbPerGal / lbPerSqFt : 0,
+      coveragePer10Lb: lbPerSqFt > 0 ? 10 / lbPerSqFt : 0,
+      coveragePer25Lb: lbPerSqFt > 0 ? 25 / lbPerSqFt : 0
+    };
+  }
+
+  function calcBlownIn(i) {
+    var area = Math.max(0, i.areaSqFt || 0);
+    var m = C.INSULATION_MATERIALS[i.material] || C.INSULATION_MATERIALS.cellulose;
+    var existingR = Math.max(0, i.existingR || 0);
+    var targetR = Math.max(0, i.targetR || 0);
+    var addedR = Math.max(0, targetR - existingR);
+    var depthIn = m.rPerInch > 0 ? addedR / m.rPerInch : 0;
+    var effectiveArea = area * (1 + (i.wastePct || 0) / 100);
+    var areaR = effectiveArea * addedR;
+    var bags = m.sqftRPerBag > 0 ? ceilSafe(areaR / m.sqftRPerBag) : 0;
+    return {
+      areaSqFt: area,
+      areaSqm: area * C.SQFT_TO_SQM,
+      material: i.material,
+      materialLabel: m.label,
+      existingR: existingR,
+      targetR: targetR,
+      addedR: addedR,
+      rPerInch: m.rPerInch,
+      bagLb: m.bagLb,
+      depthIn: depthIn,
+      depthCm: depthIn * C.IN_TO_CM,
+      effectiveAreaSqFt: effectiveArea,
+      areaR: areaR,
+      coveragePerBag: addedR > 0 ? m.sqftRPerBag / addedR : 0,
+      bags: bags
+    };
+  }
+
+  function calcFrenchDrain(i) {
+    var lengthFt = Math.max(0, i.lengthFt || 0);
+    var widthIn = Math.max(0, i.widthIn || 0);
+    var depthIn = Math.max(0, i.depthIn || 0);
+    var pipeDiaIn = i.pipeDiaIn > 0 ? i.pipeDiaIn : 4;
+    var trenchAreaSqIn = widthIn * depthIn;
+    var pipeAreaSqIn = Math.PI * Math.pow(pipeDiaIn / 2, 2);
+    var gravelAreaSqIn = Math.max(0, trenchAreaSqIn - pipeAreaSqIn);
+    var rawCuFt = gravelAreaSqIn / 144 * lengthFt;
+    var totalCuFt = rawCuFt * (1 + (i.wastePct || 0) / 100);
+    var cuYd = totalCuFt / 27;
+    var tons = cuYd * C.TONS_PER_CUYD_GRAVEL;
+    var bags50 = ceilSafe(totalCuFt / C.GRAVEL_50LB_BAG_CUFT);
+    var sticks = ceilSafe(lengthFt / C.PIPE_STICK_FT);
+    var fabricStripWidthIn = widthIn + 2 * depthIn + C.FABRIC_OVERLAP_IN;
+    var fabricSqFt = lengthFt * fabricStripWidthIn / 12;
+    return {
+      lengthFt: lengthFt,
+      lengthM: lengthFt * C.FT_TO_M,
+      widthIn: widthIn,
+      depthIn: depthIn,
+      pipeDiaIn: pipeDiaIn,
+      trenchAreaSqIn: trenchAreaSqIn,
+      pipeAreaSqIn: pipeAreaSqIn,
+      gravelAreaSqIn: gravelAreaSqIn,
+      rawCuFt: rawCuFt,
+      totalCuFt: totalCuFt,
+      totalCuM: totalCuFt * C.CUFT_TO_M3,
+      cuYd: cuYd,
+      tons: tons,
+      bags50: bags50,
+      pipeSticks: sticks,
+      fabricStripWidthIn: fabricStripWidthIn,
+      fabricSqFt: fabricSqFt,
+      fabricRolls3x50: ceilSafe(fabricSqFt / C.FABRIC_ROLL_3X50_SQFT),
+      fabricRolls4x100: ceilSafe(fabricSqFt / C.FABRIC_ROLL_4X100_SQFT),
+      needsWideRoll: fabricStripWidthIn > 36
+    };
+  }
+
+  function calcRetainingWall(i) {
+    var lengthFt = Math.max(0, i.lengthFt || 0);
+    var heightFt = Math.max(0, i.heightFt || 0);
+    var b = C.WALL_BLOCKS[i.block] || C.WALL_BLOCKS['16x6'];
+    var buried = !!i.buried;
+    var capstone = !!i.capstone;
+    var waste = i.wastePct || 0;
+    var effH = heightFt + (buried ? b.h / 12 : 0);
+    var faceArea = lengthFt * effH;
+    var blockFaceSqFt = (b.l * b.h) / 144;
+    var areaWithWaste = faceArea * (1 + waste / 100);
+    var blocks = blockFaceSqFt > 0 ? ceilSafe(areaWithWaste / blockFaceSqFt) : 0;
+    var courses = effH > 0 ? ceilSafe(effH * 12 / b.h) : 0;
+    var blocksPerCourse = lengthFt > 0 ? ceilSafe(lengthFt * 12 / b.l) : 0;
+    var capstones = (capstone && lengthFt > 0) ? ceilSafe((lengthFt * 12 / b.l) * (1 + waste / 100)) : 0;
+    var gravelCuFt = lengthFt * effH * C.WALL_BACKFILL_WIDTH_FT * (1 + waste / 100);
+    var gravelCuYd = gravelCuFt / 27;
+    var adhesiveUnits = blocks + capstones;
+    return {
+      lengthFt: lengthFt,
+      heightFt: heightFt,
+      block: i.block,
+      blockLIn: b.l,
+      blockHIn: b.h,
+      blockFaceSqFt: blockFaceSqFt,
+      buried: buried,
+      capstone: capstone,
+      effectiveHeightFt: effH,
+      faceAreaSqFt: faceArea,
+      exposedAreaSqFt: lengthFt * heightFt,
+      areaWithWasteSqFt: areaWithWaste,
+      blocks: blocks,
+      courses: courses,
+      blocksPerCourse: blocksPerCourse,
+      capstones: capstones,
+      gravelCuFt: gravelCuFt,
+      gravelCuYd: gravelCuYd,
+      gravelCuM: gravelCuFt * C.CUFT_TO_M3,
+      gravelTons: gravelCuYd * C.TONS_PER_CUYD_GRAVEL,
+      adhesiveUnits: adhesiveUnits,
+      tubes10oz: ceilSafe(adhesiveUnits / C.ADHESIVE_10OZ_BLOCKS),
+      tubes28oz: ceilSafe(adhesiveUnits / C.ADHESIVE_28OZ_BLOCKS)
+    };
+  }
+
   var MeasureKitCalc = {
     constants: C,
     calcEpoxy: calcEpoxy,
@@ -229,7 +418,12 @@
     calcConcretePost: calcConcretePost,
     calcPaverBase: calcPaverBase,
     calcMiniSplit: calcMiniSplit,
-    calcMulch: calcMulch
+    calcMulch: calcMulch,
+    calcThinset: calcThinset,
+    calcTileGrout: calcTileGrout,
+    calcBlownIn: calcBlownIn,
+    calcFrenchDrain: calcFrenchDrain,
+    calcRetainingWall: calcRetainingWall
   };
 
   global.MeasureKitCalc = MeasureKitCalc;
@@ -280,7 +474,7 @@
           else if (kind === 'in') v = v * C.IN_TO_CM;
           else if (kind === 'sqft') v = v * C.SQFT_TO_SQM;
         }
-        el.value = trimNum(v, kind === 'in' ? 3 : (kind === 'ft' ? 3 : 2));
+        el.value = trimNum(v, kind === 'in' ? 4 : (kind === 'ft' ? 3 : 2));
       }
       el.dispatchEvent(new Event('change', { bubbles: true }));
       el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -923,6 +1117,447 @@
     setMode('dims');
   }
 
+  /* ---------------- Thinset mortar ---------------- */
+
+  var THINSET_NOTCH_LABELS = {
+    '1/4x1/4': '1/4 × 1/4 in square notch',
+    '1/4x3/8': '1/4 × 3/8 in square notch',
+    '1/2x1/2': '1/2 × 1/2 in square notch'
+  };
+
+  function initThinset(root) {
+    var units = createUnits(root, function () { update(); });
+    var modeButtons = qsa('[data-mode-btn]', root);
+    var dimsGroup = qs('#ts-dims-group');
+    var areaGroup = qs('#ts-area-group');
+    var elWaste = qs('#ts-waste');
+    var elNotch = qs('#ts-notch');
+    var elBack = qs('#ts-backbutter');
+    var elPrice = qs('#ts-price');
+    var mode = 'dims';
+    var listText = '';
+    var PRESETS = [
+      { id: 'bath-floor', mode: 'dims', values: { '#ts-length': 5, '#ts-width': 8, '#ts-notch': '1/4x3/8', '#ts-backbutter': false, '#ts-waste': 10 } },
+      { id: 'kitchen-floor', mode: 'dims', values: { '#ts-length': 10, '#ts-width': 12, '#ts-notch': '1/4x3/8', '#ts-backbutter': false, '#ts-waste': 10 } },
+      { id: 'shower-wall', mode: 'dims', values: { '#ts-length': 4, '#ts-width': 8, '#ts-notch': '1/2x1/2', '#ts-backbutter': true, '#ts-waste': 10 } }
+    ];
+
+    function setMode(next) {
+      mode = next;
+      modeButtons.forEach(function (b) {
+        var on = b.dataset.modeBtn === next;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      dimsGroup.hidden = next !== 'dims';
+      areaGroup.hidden = next !== 'area';
+      update();
+    }
+    modeButtons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.modeBtn); }); });
+
+    function update() {
+      var waste = num(elWaste);
+      var m = units.isMetric();
+      var notch = elNotch.value;
+      var notchLabel = THINSET_NOTCH_LABELS[notch] || notch;
+      var areaSqFt = mode === 'dims'
+        ? units.feet(qs('#ts-length')) * units.feet(qs('#ts-width'))
+        : units.sqft(qs('#ts-area'));
+      var r = calcThinset({ areaSqFt: areaSqFt, notch: notch, backButter: elBack.checked, wastePct: waste });
+      var areaUnit = m ? ' m²' : ' sq ft';
+      var toArea = function (x) { return m ? x * C.SQFT_TO_SQM : x; };
+
+      setOut(root, 'wastePct', fmt(waste, 0) + '%');
+      setOut(root, 'bagsMain', plural(r.bags, 'bag'));
+      setOut(root, 'bagsSub', notchLabel + ' · ' + fmt(toArea(r.effectiveAreaSqFt), 1) + areaUnit + ' incl. ' + fmt(waste, 0) + '% waste');
+      setOut(root, 'coveragePerBag', fmt(r.coveragePerBag, 0) + ' sq ft');
+      setOut(root, 'coverageNote', notchLabel + ' · 50 lb bag');
+      setOut(root, 'effectiveArea', fmt(toArea(r.effectiveAreaSqFt), 1) + areaUnit);
+      setOut(root, 'effectiveAreaSub', fmt(toArea(r.areaSqFt), 1) + areaUnit + ' × ' + (r.backButter ? '1.20 back-butter × ' : '') + fmt(1 + waste / 100, 2) + ' waste');
+      setOut(root, 'waterMain', m ? fmtFixed(r.waterL, 1) + ' L' : fmtFixed(r.waterQt, 1) + ' qt');
+      setOut(root, 'waterSub', m
+        ? fmtFixed(r.waterQt, 1) + ' qt · ' + fmtFixed(r.waterGal, 2) + ' gal'
+        : fmtFixed(r.waterGal, 2) + ' gal · ' + fmtFixed(r.waterL, 1) + ' L');
+      setOut(root, 'coverageBought', fmt(r.coverageBoughtSqFt, 0) + ' sq ft');
+      setOut(root, 'coverageBoughtSub', r.bags + ' × ' + fmt(r.coveragePerBag, 0) + ' sq ft per bag');
+      setOut(root, 'areaOut', fmt(toArea(r.areaSqFt), 1) + areaUnit);
+      setOut(root, 'backButterAreaOut', fmt(toArea(r.backButterAreaSqFt), 1) + areaUnit + (r.backButter ? ' · back-butter ×1.20' : ' · back-butter off'));
+      setOut(root, 'effectiveAreaOut', fmt(toArea(r.effectiveAreaSqFt), 1) + areaUnit);
+      setOut(root, 'bagsRaw', fmt(r.coveragePerBag > 0 ? r.effectiveAreaSqFt / r.coveragePerBag : 0, 2) + ' → ' + plural(r.bags, 'bag'));
+      setOut(root, 'waterPerBag', fmtFixed(C.THINSET_WATER_QT_PER_BAG, 1) + ' qt · ' + fmtFixed(C.THINSET_WATER_QT_PER_BAG * C.QT_TO_L, 2) + ' L');
+
+      var price = num(elPrice);
+      var cost = price > 0 ? r.bags * price : 0;
+      setOut(root, 'costTotal', price > 0 ? money(cost) : '—');
+      setOut(root, 'costSub', price > 0
+        ? r.bags + ' × 50 lb bags × ' + money(price) + ' per bag (before tax and delivery)'
+        : 'Enter an optional price per 50 lb bag above to estimate material cost.');
+
+      var L = units.feet(qs('#ts-length')), W = units.feet(qs('#ts-width'));
+      var dimsLine = mode === 'dims'
+        ? (m ? fmt(L * C.FT_TO_M, 2) + ' × ' + fmt(W * C.FT_TO_M, 2) + ' m' : fmt(L, 2) + ' × ' + fmt(W, 2) + ' ft')
+        : (m ? fmt(r.areaSqm, 1) + ' m²' : fmt(r.areaSqFt, 1) + ' sq ft');
+      listText = [
+        'MeasureKit — Thinset Mortar Shopping List',
+        'Tile area: ' + dimsLine + ' · ' + notchLabel + ' · ' + (r.backButter ? 'back-buttering on (+20%) · ' : 'back-buttering off · ') + fmt(waste, 0) + '% waste',
+        'Coverage: ' + fmt(r.coveragePerBag, 0) + ' sq ft per 50 lb bag · area with waste: ' + fmt(r.effectiveAreaSqFt, 1) + ' sq ft',
+        'Thinset mortar: ' + r.bags + ' × 50 lb bags (' + r.bags * 50 + ' lb)',
+        'Mixing water: ' + fmtFixed(r.waterQt, 1) + ' qt (' + fmtFixed(r.waterGal, 2) + ' gal / ' + fmtFixed(r.waterL, 1) + ' L) at ' + fmtFixed(C.THINSET_WATER_QT_PER_BAG, 1) + ' qt per 50 lb bag',
+        (price > 0 ? 'Estimated mortar cost: ' + money(cost) + ' (' + r.bags + ' bags × ' + money(price) + '/bag)' : null),
+        'Estimates only — follow the mortar manufacturer\'s technical data sheet for mixing water, notch size and coverage.'
+      ].filter(Boolean).join('\n');
+    }
+
+    qsa('input, select', root).forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    bindPresetButtons(root, units, PRESETS, function (p) {
+      if (p.mode) setMode(p.mode);
+    });
+    bindCopy(root, function () { return listText; });
+    setMode('dims');
+  }
+
+  /* ---------------- Tile grout ---------------- */
+
+  function initGrout(root) {
+    var units = createUnits(root, function () { update(); });
+    var modeButtons = qsa('[data-mode-btn]', root);
+    var dimsGroup = qs('#gr-dims-group');
+    var areaGroup = qs('#gr-area-group');
+    var elWaste = qs('#gr-waste');
+    var elJoint = qs('#gr-joint');
+    var elL = qs('#gr-tile-l'), elW = qs('#gr-tile-w'), elT = qs('#gr-tile-t');
+    var elPrice = qs('#gr-price');
+    var mode = 'dims';
+    var listText = '';
+    var PRESETS = [
+      { id: 'subway-backsplash', mode: 'dims', values: { '#gr-length': 6, '#gr-width': 8, '#gr-tile-l': 6, '#gr-tile-w': 3, '#gr-tile-t': 0.3125, '#gr-joint': '0.0625', '#gr-waste': 10 } },
+      { id: 'bath-floor', mode: 'dims', values: { '#gr-length': 8, '#gr-width': 10, '#gr-tile-l': 12, '#gr-tile-w': 12, '#gr-tile-t': 0.375, '#gr-joint': '0.125', '#gr-waste': 10 } },
+      { id: 'large-floor', mode: 'dims', values: { '#gr-length': 15, '#gr-width': 20, '#gr-tile-l': 12, '#gr-tile-w': 24, '#gr-tile-t': 0.375, '#gr-joint': '0.125', '#gr-waste': 10 } }
+    ];
+
+    function setMode(next) {
+      mode = next;
+      modeButtons.forEach(function (b) {
+        var on = b.dataset.modeBtn === next;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      dimsGroup.hidden = next !== 'dims';
+      areaGroup.hidden = next !== 'area';
+      update();
+    }
+    modeButtons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.modeBtn); }); });
+
+    function update() {
+      var waste = num(elWaste);
+      var m = units.isMetric();
+      var jointIn = parseFloat(elJoint.value);
+      var jointLabel = elJoint.options[elJoint.selectedIndex].text.split(' — ')[0];
+      var areaSqFt = mode === 'dims'
+        ? units.feet(qs('#gr-length')) * units.feet(qs('#gr-width'))
+        : units.sqft(qs('#gr-area'));
+      var r = calcTileGrout({
+        areaSqFt: areaSqFt,
+        tileLIn: units.inches(elL),
+        tileWIn: units.inches(elW),
+        tileThickIn: units.inches(elT),
+        jointIn: jointIn,
+        wastePct: waste
+      });
+      var areaUnit = m ? ' m²' : ' sq ft';
+      var toArea = function (x) { return m ? x * C.SQFT_TO_SQM : x; };
+      var dim = function (inVal, d) { return m ? fmt(inVal * C.IN_TO_CM, d == null ? 1 : d) + ' cm' : fmt(inVal, 2) + ' in'; };
+
+      setOut(root, 'wastePct', fmt(waste, 0) + '%');
+      setOut(root, 'groutMain', m ? fmtFixed(r.totalKg, 2) + ' kg' : fmtFixed(r.totalLb, 1) + ' lb');
+      setOut(root, 'groutSub', 'Dry grout incl. ' + fmt(waste, 0) + '% waste · ' + fmtFixed(r.lbPerSqFt, 3) + ' lb per sq ft');
+      setOut(root, 'bags10', plural(r.bags10, 'bag'));
+      setOut(root, 'bags25', plural(r.bags25, 'bag'));
+      setOut(root, 'lbPerSqFt', fmtFixed(r.lbPerSqFt, 3) + ' lb/sq ft');
+      setOut(root, 'jointVolume', fmtFixed(r.jointVolCuInPerSqFt, 2) + ' cu in of joint per sq ft');
+      setOut(root, 'premixMain', r.premixTubs > 0 ? r.premixTubs + ' × 1 gal tub' + (r.premixTubs > 1 ? 's' : '') : '0 tubs');
+      setOut(root, 'premixSub', fmtFixed(r.premixGal, 2) + ' gal needed · 1 gal covers ≈ ' + fmt(r.coveragePerGal, 0) + ' sq ft (no waste)');
+      setOut(root, 'tileDimsOut', dim(r.tileLIn) + ' × ' + dim(r.tileWIn) + ' · ' + dim(r.tileThickIn, 2) + ' thick');
+      setOut(root, 'jointOut', jointLabel);
+      setOut(root, 'areaOut', fmt(toArea(r.areaSqFt), 1) + areaUnit);
+      setOut(root, 'effectiveAreaOut', fmt(toArea(r.areaSqFt) * (1 + waste / 100), 1) + areaUnit);
+      setOut(root, 'rawLb', fmtFixed(r.rawLb, 2) + ' lb');
+      setOut(root, 'totalGrout', fmtFixed(r.totalLb, 2) + ' lb (' + fmtFixed(r.totalKg, 2) + ' kg)');
+
+      var price = num(elPrice);
+      var cost = price > 0 ? r.totalLb * price : 0;
+      setOut(root, 'costTotal', price > 0 ? money(cost) : '—');
+      setOut(root, 'costSub', price > 0
+        ? fmtFixed(r.totalLb, 2) + ' lb × ' + money(price) + ' per lb (before tax and delivery)'
+        : 'Enter an optional price per pound above to estimate grout cost.');
+
+      var L = units.feet(qs('#gr-length')), W = units.feet(qs('#gr-width'));
+      var dimsLine = mode === 'dims'
+        ? (m ? fmt(L * C.FT_TO_M, 2) + ' × ' + fmt(W * C.FT_TO_M, 2) + ' m' : fmt(L, 2) + ' × ' + fmt(W, 2) + ' ft')
+        : (m ? fmt(r.areaSqm, 1) + ' m²' : fmt(r.areaSqFt, 1) + ' sq ft');
+      listText = [
+        'MeasureKit — Tile Grout Shopping List',
+        'Tile area: ' + dimsLine + ' · tile ' + fmt(r.tileLIn, 2) + ' × ' + fmt(r.tileWIn, 2) + ' × ' + fmt(r.tileThickIn, 3) + ' in · joint ' + jointLabel + ' · ' + fmt(waste, 0) + '% waste',
+        'Dry grout needed: ' + fmtFixed(r.totalLb, 2) + ' lb (' + fmtFixed(r.totalKg, 2) + ' kg) at ' + fmtFixed(r.lbPerSqFt, 3) + ' lb per sq ft',
+        'Bags: 10 lb → ' + r.bags10 + ', 25 lb → ' + r.bags25,
+        'Pre-mixed grout (sold by volume): ' + fmtFixed(r.premixGal, 2) + ' gal → ' + r.premixTubs + ' × 1 gal tubs (1 gal covers ≈ ' + fmt(r.coveragePerGal, 0) + ' sq ft at this tile and joint)',
+        (price > 0 ? 'Estimated grout cost: ' + money(cost) + ' (' + fmtFixed(r.totalLb, 2) + ' lb × ' + money(price) + '/lb)' : null),
+        'Estimates only — coverage varies by grout brand and how the joint is tooled; check the bag chart.'
+      ].filter(Boolean).join('\n');
+    }
+
+    qsa('input, select', root).forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    bindPresetButtons(root, units, PRESETS, function (p) {
+      if (p.mode) setMode(p.mode);
+    });
+    bindCopy(root, function () { return listText; });
+    setMode('dims');
+  }
+
+  /* ---------------- Blown-in insulation ---------------- */
+
+  function initInsulation(root) {
+    var units = createUnits(root, function () { update(); });
+    var elExisting = qs('#in-existing');
+    var elTarget = qs('#in-target');
+    var elMaterial = qs('#in-material');
+    var elWaste = qs('#in-waste');
+    var elPrice = qs('#in-price');
+    var listText = '';
+    var PRESETS = [
+      { id: 'attic-1000-r13-49', values: { '#in-area': 1000, '#in-existing': 13, '#in-target': '49', '#in-material': 'cellulose', '#in-waste': 10 } },
+      { id: 'attic-500-r0-38', values: { '#in-area': 500, '#in-existing': 0, '#in-target': '38', '#in-material': 'fiberglass', '#in-waste': 10 } },
+      { id: 'attic-1200-r19-60', values: { '#in-area': 1200, '#in-existing': 19, '#in-target': '60', '#in-material': 'cellulose', '#in-waste': 10 } }
+    ];
+
+    function update() {
+      var waste = num(elWaste);
+      var m = units.isMetric();
+      var r = calcBlownIn({
+        areaSqFt: units.sqft(qs('#in-area')),
+        existingR: Math.max(0, num(elExisting)),
+        targetR: parseFloat(elTarget.value),
+        material: elMaterial.value,
+        wastePct: waste
+      });
+      var areaUnit = m ? ' m²' : ' sq ft';
+      var toArea = function (x) { return m ? x * C.SQFT_TO_SQM : x; };
+      var materialName = r.materialLabel + ' (R-' + fmt(r.rPerInch, 1) + ' per inch, ' + r.bagLb + ' lb bags)';
+
+      setOut(root, 'wastePct', fmt(waste, 0) + '%');
+      setOut(root, 'bagsMain', r.addedR > 0 ? plural(r.bags, 'bag') : '0 bags');
+      setOut(root, 'bagsSub', r.materialLabel + ' · ' + r.bagLb + ' lb bags · ' + fmt(toArea(r.effectiveAreaSqFt), 0) + areaUnit + ' × R-' + fmt(r.addedR, 0) + ' added');
+      setOut(root, 'addedR', 'R-' + fmt(r.addedR, 0));
+      setOut(root, 'addedRSub', 'R-' + fmt(r.existingR, 0) + ' existing → R-' + fmt(r.targetR, 0) + ' target');
+      setOut(root, 'depthMain', r.addedR > 0 ? (m ? fmt(r.depthCm, 1) + ' cm' : fmt(r.depthIn, 1) + ' in') : '—');
+      setOut(root, 'depthSub', r.materialLabel + ' · settled depth at R-' + fmt(r.rPerInch, 1) + ' per inch');
+      setOut(root, 'coveragePerBag', r.addedR > 0 ? fmtFixed(r.coveragePerBag, 1) + ' sq ft' : '—');
+      setOut(root, 'coveragePerBagSub', 'at R-' + fmt(r.addedR, 0) + ' added · per ' + r.bagLb + ' lb bag');
+      setOut(root, 'effectiveArea', fmt(toArea(r.effectiveAreaSqFt), 0) + areaUnit);
+      setOut(root, 'effectiveAreaSub', fmt(toArea(r.areaSqFt), 0) + areaUnit + ' + ' + fmt(waste, 0) + '% waste');
+      setOut(root, 'existingROut', 'R-' + fmt(r.existingR, 0));
+      setOut(root, 'targetROut', 'R-' + fmt(r.targetR, 0));
+      setOut(root, 'addedROut', 'R-' + fmt(r.addedR, 0));
+      setOut(root, 'depthOut', fmt(r.depthIn, 1) + ' in (' + fmt(r.depthCm, 1) + ' cm)');
+      setOut(root, 'materialOut', materialName);
+      setOut(root, 'bagsPer1000', r.areaSqFt > 0 ? fmt(r.bags * 1000 / r.areaSqFt, 0) + ' bags per 1,000 sq ft' : '—');
+
+      var price = num(elPrice);
+      var cost = price > 0 ? r.bags * price : 0;
+      setOut(root, 'costTotal', price > 0 ? money(cost) : '—');
+      setOut(root, 'costSub', price > 0
+        ? r.bags + ' × ' + r.bagLb + ' lb bags × ' + money(price) + ' per bag (material only; blower rental not included)'
+        : 'Enter an optional price per bag above to estimate material cost.');
+
+      listText = [
+        'MeasureKit — Blown-In Attic Insulation Shopping List',
+        'Attic: ' + fmt(r.areaSqFt, 0) + ' sq ft · existing R-' + fmt(r.existingR, 0) + ' → target R-' + fmt(r.targetR, 0) + ' (add R-' + fmt(r.addedR, 0) + ') · ' + fmt(waste, 0) + '% waste',
+        'Material: ' + materialName,
+        'Settled depth needed: ' + fmt(r.depthIn, 1) + ' in (' + fmt(r.depthCm, 1) + ' cm)',
+        'Bags needed: ' + r.bags + ' × ' + r.bagLb + ' lb bags (' + fmt(r.coveragePerBag, 1) + ' sq ft per bag at R-' + fmt(r.addedR, 0) + ')',
+        (price > 0 ? 'Estimated material cost: ' + money(cost) + ' (' + r.bags + ' bags × ' + money(price) + '/bag)' : null),
+        'Estimates only — confirm settled depth with the bag chart and keep vents, baffles and recessed lights clear.'
+      ].filter(Boolean).join('\n');
+    }
+
+    qsa('input, select', root).forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    bindPresetButtons(root, units, PRESETS);
+    bindCopy(root, function () { return listText; });
+    update();
+  }
+
+  /* ---------------- French drain gravel & pipe ---------------- */
+
+  function initDrain(root) {
+    var units = createUnits(root, function () { update(); });
+    var elWaste = qs('#fd-waste');
+    var elPipe = qs('#fd-pipe');
+    var elPriceTon = qs('#fd-price-ton');
+    var elPriceBag = qs('#fd-price-bag');
+    var listText = '';
+    var PRESETS = [
+      { id: 'downspout-25', values: { '#fd-length': 25, '#fd-width': 12, '#fd-depth': 12, '#fd-pipe': '4', '#fd-waste': 10 } },
+      { id: 'foundation-40', values: { '#fd-length': 40, '#fd-width': 12, '#fd-depth': 18, '#fd-pipe': '4', '#fd-waste': 10 } },
+      { id: 'driveway-60', values: { '#fd-length': 60, '#fd-width': 18, '#fd-depth': 24, '#fd-pipe': '6', '#fd-waste': 10 } }
+    ];
+
+    function update() {
+      var waste = num(elWaste);
+      var m = units.isMetric();
+      var r = calcFrenchDrain({
+        lengthFt: units.feet(qs('#fd-length')),
+        widthIn: units.inches(qs('#fd-width')),
+        depthIn: units.inches(qs('#fd-depth')),
+        pipeDiaIn: parseFloat(elPipe.value),
+        wastePct: waste
+      });
+
+      setOut(root, 'wastePct', fmt(waste, 0) + '%');
+      setOut(root, 'gravelMain', m ? fmt(r.totalCuM, 2) + ' m³' : fmt(r.cuYd, 2) + ' cu yd');
+      setOut(root, 'gravelSub', '≈ ' + fmtFixed(r.tons, 2) + ' tons · ' + r.bags50 + ' × 50 lb bags');
+      setOut(root, 'gravelYd', fmt(r.cuYd, 2) + ' cu yd');
+      setOut(root, 'gravelYdSub', fmt(r.totalCuM, 2) + ' m³');
+      setOut(root, 'gravelTons', '≈ ' + fmtFixed(r.tons, 2) + ' tons');
+      setOut(root, 'gravelTonsSub', fmtFixed(r.tons * 0.90718474, 2) + ' metric tonnes');
+      setOut(root, 'gravelBags', r.bags50 + ' bags');
+      setOut(root, 'gravelBagsSub', '50 lb bags · ' + fmtFixed(C.GRAVEL_50LB_BAG_CUFT, 1) + ' cu ft each');
+      setOut(root, 'pipeSticks', r.pipeSticks + ' × 10 ft');
+      setOut(root, 'pipeSub', fmt(r.pipeDiaIn, 0) + ' in perforated pipe · ' + fmtFixed(r.pipeAreaSqIn, 1) + ' sq in deducted per cut');
+      setOut(root, 'trenchArea', fmt(r.trenchAreaSqIn, 1) + ' sq in');
+      setOut(root, 'pipeArea', fmtFixed(r.pipeAreaSqIn, 1) + ' sq in (' + fmt(r.pipeDiaIn, 0) + ' in pipe)');
+      setOut(root, 'gravelArea', fmt(r.gravelAreaSqIn, 1) + ' sq in');
+      setOut(root, 'gravelCuFt', fmt(r.totalCuFt, 1) + ' cu ft incl. waste (' + fmt(r.rawCuFt, 1) + ' raw)');
+      setOut(root, 'fabricOut', fmt(r.fabricSqFt, 0) + ' sq ft · strip ' + fmt(r.fabricStripWidthIn, 0) + ' in wide');
+      setOut(root, 'fabricRolls', r.fabricRolls3x50 + ' × 3×50 ft roll' + (r.fabricRolls3x50 > 1 ? 's' : '') + ' or ' + r.fabricRolls4x100 + ' × 4×100 ft roll' + (r.fabricRolls4x100 > 1 ? 's' : ''));
+      setOut(root, 'fabricNote', r.needsWideRoll
+        ? 'Your ' + fmt(r.fabricStripWidthIn, 0) + ' in wide strip is wider than a 3 ft roll — use a 4 ft wide roll or two runs of a 3 ft roll lapped at the bottom.'
+        : 'A 3 ft wide roll covers your ' + fmt(r.fabricStripWidthIn, 0) + ' in wide strip with the 6 in side overlaps included.');
+
+      var pTon = num(elPriceTon);
+      var pBag = num(elPriceBag);
+      var costTotal = 0;
+      var parts = [];
+      if (pTon > 0) { var cT = r.tons * pTon; costTotal += cT; parts.push('Stone ' + money(cT) + ' (' + fmtFixed(r.tons, 2) + ' tons)'); }
+      if (pBag > 0) { var cB = r.bags50 * pBag; costTotal += cB; parts.push('50 lb bags ' + money(cB) + ' (' + r.bags50 + ' bags)'); }
+      setOut(root, 'costTotal', costTotal > 0 ? money(costTotal) : '—');
+      setOut(root, 'costSub', costTotal > 0 ? parts.join(' · ') + ' — pipe and filter fabric not included' : 'Enter an optional price per ton or per 50 lb bag above to estimate stone cost.');
+
+      var L = units.feet(qs('#fd-length')), W = units.inches(qs('#fd-width')), D = units.inches(qs('#fd-depth'));
+      var dimLine = m ? fmt(W * C.IN_TO_CM, 0) + ' × ' + fmt(D * C.IN_TO_CM, 0) + ' cm' : fmt(W, 0) + ' × ' + fmt(D, 0) + ' in';
+      listText = [
+        'MeasureKit — French Drain Gravel & Pipe Shopping List',
+        'Trench: ' + (m ? fmt(L * C.FT_TO_M, 1) + ' m' : fmt(L, 1) + ' ft') + ' long × ' + dimLine + ' (W × D) · ' + fmt(waste, 0) + '% waste',
+        'Crushed stone: ' + fmt(r.totalCuFt, 1) + ' cu ft = ' + fmt(r.cuYd, 2) + ' cu yd (' + fmt(r.totalCuM, 2) + ' m³) ≈ ' + fmtFixed(r.tons, 2) + ' tons · ' + r.bags50 + ' × 50 lb bags (pipe volume deducted)',
+        'Perforated pipe (' + fmt(r.pipeDiaIn, 0) + ' in): ' + r.pipeSticks + ' × 10 ft sticks',
+        'Filter fabric: ' + fmt(r.fabricSqFt, 0) + ' sq ft · strip ' + fmt(r.fabricStripWidthIn, 0) + ' in wide → ' + r.fabricRolls3x50 + ' × 3×50 ft roll or ' + r.fabricRolls4x100 + ' × 4×100 ft roll',
+        (costTotal > 0 ? 'Estimated stone cost: ' + money(costTotal) + ' (' + parts.join(', ') + ')' : null),
+        'Estimates only — check the slope, outlet and local drainage rules before you dig.'
+      ].filter(Boolean).join('\n');
+    }
+
+    qsa('input, select', root).forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    bindPresetButtons(root, units, PRESETS);
+    bindCopy(root, function () { return listText; });
+    update();
+  }
+
+  /* ---------------- Retaining wall block & adhesive ---------------- */
+
+  function initWall(root) {
+    var units = createUnits(root, function () { update(); });
+    var elBlock = qs('#rw-block');
+    var elBuried = qs('#rw-buried');
+    var elCap = qs('#rw-capstone');
+    var elWaste = qs('#rw-waste');
+    var elPriceBlock = qs('#rw-price-block');
+    var elPriceCap = qs('#rw-price-cap');
+    var listText = '';
+    var PRESETS = [
+      { id: 'planter-10x2', values: { '#rw-length': 10, '#rw-height': 2, '#rw-block': '16x6', '#rw-buried': true, '#rw-capstone': true, '#rw-waste': 10 } },
+      { id: 'garden-20x3', values: { '#rw-length': 20, '#rw-height': 3, '#rw-block': '16x6', '#rw-buried': true, '#rw-capstone': true, '#rw-waste': 10 } },
+      { id: 'terrace-30x4', values: { '#rw-length': 30, '#rw-height': 4, '#rw-block': '18x6', '#rw-buried': true, '#rw-capstone': true, '#rw-waste': 10 } }
+    ];
+    var BLOCK_LABELS = { '12x4': '12 × 4 in block', '16x6': '16 × 6 in block', '18x6': '18 × 6 in block' };
+
+    function update() {
+      var waste = num(elWaste);
+      var m = units.isMetric();
+      var blockKey = elBlock.value;
+      var r = calcRetainingWall({
+        lengthFt: units.feet(qs('#rw-length')),
+        heightFt: units.feet(qs('#rw-height')),
+        block: blockKey,
+        buried: elBuried.checked,
+        capstone: elCap.checked,
+        wastePct: waste
+      });
+      var blockLabel = m
+        ? fmt(r.blockLIn * C.IN_TO_CM, 1) + ' × ' + fmt(r.blockHIn * C.IN_TO_CM, 1) + ' cm block'
+        : BLOCK_LABELS[blockKey];
+      var lenH = m
+        ? fmt(r.lengthFt * C.FT_TO_M, 2) + ' × ' + fmt(r.effectiveHeightFt * C.FT_TO_M, 2) + ' m'
+        : fmt(r.lengthFt, 1) + ' × ' + fmt(r.effectiveHeightFt, 1) + ' ft';
+
+      setOut(root, 'wastePct', fmt(waste, 0) + '%');
+      setOut(root, 'blocksMain', r.blocks > 0 ? r.blocks.toLocaleString('en-US') + ' blocks' : '0 blocks');
+      setOut(root, 'blocksSub', blockLabel + ' · ' + r.courses + ' courses · ' + lenH + (r.buried ? ' incl. 1 buried course' : '') + ', ' + fmt(waste, 0) + '% waste');
+      setOut(root, 'capsMain', r.capstone ? r.capstones + ' capstones' : 'Not included');
+      setOut(root, 'capsSub', r.capstone ? 'cap length = block length · ' + fmt(waste, 0) + '% waste' : 'Tick “Include capstones” to add them');
+      setOut(root, 'gravelYd', fmt(r.gravelCuYd, 2) + ' cu yd');
+      setOut(root, 'gravelTons', '≈ ' + fmtFixed(r.gravelTons, 2) + ' tons');
+      setOut(root, 'adhesiveMain', r.tubes10oz > 0 ? r.tubes10oz + ' × 10 oz tubes' : '0 tubes');
+      setOut(root, 'adhesiveSub', 'or ' + r.tubes28oz + ' × 28 oz tubes · ' + r.adhesiveUnits + ' blocks & caps bonded');
+      setOut(root, 'coursesMain', plural(r.courses, 'course'));
+      setOut(root, 'coursesSub', '≈ ' + r.blocksPerCourse + ' blocks per course');
+      setOut(root, 'exposedArea', fmt(r.exposedAreaSqFt, 1) + ' sq ft');
+      setOut(root, 'effectiveHeight', fmtFixed(r.effectiveHeightFt, 2) + ' ft');
+      setOut(root, 'blockFace', blockLabel + ' = ' + fmt(r.blockFaceSqFt, 2) + ' sq ft face');
+      setOut(root, 'areaWithWaste', fmt(r.areaWithWasteSqFt, 1) + ' sq ft');
+      setOut(root, 'gravelCuFt', fmt(r.gravelCuFt, 1) + ' cu ft · 1 ft wide drainage column');
+
+      var pBlock = num(elPriceBlock);
+      var pCap = num(elPriceCap);
+      var costTotal = 0;
+      var parts = [];
+      if (pBlock > 0) { var cB = r.blocks * pBlock; costTotal += cB; parts.push('Blocks ' + money(cB) + ' (' + r.blocks + ' × ' + money(pBlock) + ')'); }
+      if (pCap > 0 && r.capstones > 0) { var cC = r.capstones * pCap; costTotal += cC; parts.push('Capstones ' + money(cC) + ' (' + r.capstones + ' × ' + money(pCap) + ')'); }
+      setOut(root, 'costTotal', costTotal > 0 ? money(costTotal) : '—');
+      setOut(root, 'costSub', costTotal > 0 ? parts.join(' · ') + ' (before tax and delivery; gravel and adhesive not included)' : 'Enter optional block and capstone prices above to estimate material cost.');
+
+      var Wft = units.feet(qs('#rw-length')), Hft = units.feet(qs('#rw-height'));
+      listText = [
+        'MeasureKit — Retaining Wall Block & Adhesive Shopping List',
+        'Wall: ' + (m ? fmt(Wft * C.FT_TO_M, 2) + ' m long × ' + fmt(Hft * C.FT_TO_M, 2) + ' m high' : fmt(Wft, 2) + ' ft long × ' + fmt(Hft, 2) + ' ft high') + (r.buried ? ' + 1 buried course' : '') + ' · ' + blockLabel + ' · ' + fmt(waste, 0) + '% waste',
+        'Wall blocks: ' + r.blocks + ' (' + r.courses + ' courses, ≈ ' + r.blocksPerCourse + ' per course)',
+        'Capstones: ' + (r.capstone ? r.capstones : 'not included'),
+        'Backfill gravel: ' + fmt(r.gravelCuFt, 1) + ' cu ft = ' + fmt(r.gravelCuYd, 2) + ' cu yd ≈ ' + fmtFixed(r.gravelTons, 2) + ' tons (12 in drainage column)',
+        'Block adhesive: ' + r.tubes10oz + ' × 10 oz tubes or ' + r.tubes28oz + ' × 28 oz tubes',
+        (costTotal > 0 ? 'Estimated material cost: ' + money(costTotal) + ' (' + parts.join(', ') + ')' : null),
+        'Estimates only — walls over 4 ft, slopes and surcharge loads usually need engineered design and permits.'
+      ].filter(Boolean).join('\n');
+    }
+
+    qsa('input, select', root).forEach(function (el) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    bindPresetButtons(root, units, PRESETS);
+    bindCopy(root, function () { return listText; });
+    update();
+  }
+
   /* ---------------- Boot ---------------- */
 
   var INIT = {
@@ -930,14 +1565,41 @@
     concrete: initConcrete,
     paver: initPaver,
     minisplit: initMiniSplit,
-    mulch: initMulch
+    mulch: initMulch,
+    thinset: initThinset,
+    grout: initGrout,
+    insulation: initInsulation,
+    drain: initDrain,
+    wall: initWall
   };
+
+  function initNav() {
+    var menus = qsa('details.nav-drop');
+    if (!menus.length) return;
+    document.addEventListener('click', function (ev) {
+      menus.forEach(function (d) {
+        if (d.open && !d.contains(ev.target)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        menus.forEach(function (d) {
+          if (d.open) {
+            d.open = false;
+            var s = d.querySelector('summary');
+            if (s) s.focus();
+          }
+        });
+      }
+    });
+  }
 
   function boot() {
     qsa('[data-calculator]').forEach(function (root) {
       var fn = INIT[root.dataset.calculator];
       if (fn) fn(root);
     });
+    initNav();
   }
 
   if (document.readyState === 'loading') {

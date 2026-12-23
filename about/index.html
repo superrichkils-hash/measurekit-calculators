@@ -25,15 +25,31 @@
   <div class="container header-inner">
     <a class="logo" href="../" aria-label="MeasureKit home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0F172A"/><path d="M9 28.5 28.5 9 33 13.5 13.5 33Z" fill="#D97706"/><path d="M25.5 12.5 28 15M22.5 15.5 25 18M19.5 18.5 22 21M16.5 21.5 19 24" stroke="#0F172A" stroke-width="1.7" stroke-linecap="round"/></svg><span>Measure<span class="logo-amber">Kit</span></span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../">All calculators</a>
-<a href="../epoxy-resin/">Epoxy</a>
-<a href="../concrete-bags/">Concrete</a>
-<a href="../paver-base/">Paver base</a>
-<a href="../mini-split-btu/">Mini-split BTU</a>
-<a href="../mulch-soil/">Mulch &amp; soil</a>
-<span class="nav-sep" aria-hidden="true"></span>
-<a href="../about/" aria-current="page">About</a>
-<a href="../contact/">Contact</a>
+      <a class="nav-home" href="../">All calculators</a>
+      <details class="nav-drop">
+        <summary>Calculators<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-menu" role="group" aria-label="All calculators">
+          <div class="nav-menu-col">
+            <span class="nav-menu-title">Tiling &amp; surfaces</span>
+            <a href="../epoxy-resin/">Epoxy</a>
+            <a href="../concrete-bags/">Concrete</a>
+            <a href="../paver-base/">Paver base</a>
+            <a href="../thinset-mortar/">Thinset mortar</a>
+            <a href="../tile-grout/">Tile grout</a>
+          </div>
+          <div class="nav-menu-col">
+            <span class="nav-menu-title">Outdoor &amp; climate</span>
+            <a href="../mini-split-btu/">Mini-split BTU</a>
+            <a href="../mulch-soil/">Mulch &amp; soil</a>
+            <a href="../blown-in-insulation/">Blown-in insulation</a>
+            <a href="../french-drain-gravel/">French drain gravel</a>
+            <a href="../retaining-wall-block/">Retaining wall block</a>
+          </div>
+        </div>
+      </details>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-aux" href="../about/" aria-current="page">About</a>
+      <a class="nav-aux" href="../contact/">Contact</a>
     </nav>
   </div>
 </header>
@@ -55,11 +71,16 @@
       <li><strong>Polymeric sand:</strong> 60–75 sq ft per bag (the calculator shows a range and uses the upper bag count for cost estimates).</li>
       <li><strong>Mini-split BTU:</strong> 20 BTU per sq ft at an 8 ft ceiling, then percentage adjustments for ceiling height, insulation, sun exposure and climate, plus 4,000 BTU for a kitchen and 600 BTU per extra occupant beyond two.</li>
       <li><strong>Epoxy pour-pass guide:</strong> 1/8 in (3 mm) per pass for tabletop/coating epoxy; 1/2 in (12 mm) per pass for deep-pour casting epoxy.</li>
+      <li><strong>Thinset mortar:</strong> 50 lb bag coverage of 90 sq ft (1/4 × 1/4 in notch), 70 sq ft (1/4 × 3/8 in) and 45 sq ft (1/2 × 1/2 in) — the midpoints of published manufacturer charts — plus 20% for back-buttering and 5.5 qt of mixing water per bag (typical 5–6 qt).</li>
+      <li><strong>Tile grout:</strong> joint volume per sq ft = (tile length + tile width) ÷ (tile length × tile width) × tile thickness × joint width × 144 cu in; dry grout density 100 lb/cu ft (≈1.6 kg/L, calibrated to published grout coverage charts); pre-mixed grout sold by volume at 231 cu in per gallon.</li>
+      <li><strong>Blown-in insulation:</strong> settled R-value per inch of 3.7 for cellulose and 2.5 for fiberglass; 25 lb bags yielding 720 sq ft·R (cellulose) and 840 sq ft·R (fiberglass).</li>
+      <li><strong>French drain:</strong> rectangular trench volume minus the perforated pipe cross-section (π × radius²); crushed stone at 1.35 US tons per cu yd; a 50 lb stone bag ≈ 0.5 cu ft; pipe in 10 ft sticks; filter fabric strip = trench width + 2 × depth + 12 in overlap, in 3×50 ft and 4×100 ft rolls.</li>
+      <li><strong>Retaining wall:</strong> block face areas of 0.33 sq ft (12×4 in), 0.67 sq ft (16×6 in) and 0.75 sq ft (18×6 in); one optional buried base course; 12 in wide drainage gravel column; one 10 oz adhesive tube per 12 blocks (28 oz per 34).</li>
     </ul>
 
     <h2>Accuracy &amp; limitations</h2>
     <p>MeasureKit produces <strong>planning estimates</strong> for ordering material. Real jobs vary with product brand, subgrade conditions, compaction, joint width, temperature, technique and waste on site. Always check the product label or technical data sheet (TDS) and the advice of your supplier before you buy.</p>
-    <p>These calculators are not a substitute for a licensed contractor, structural engineer, electrician or HVAC professional. Concrete footings, frost depth, permits and equipment sizing can be governed by local building codes; a <strong>Manual J</strong> load calculation is the standard for sizing heating and cooling equipment.</p>
+    <p>These calculators are not a substitute for a licensed contractor, structural engineer, electrician or HVAC professional. Concrete footings, frost depth, drainage outlets, retaining-wall design, attic ventilation, permits and equipment sizing can be governed by local building codes; a <strong>Manual J</strong> load calculation is the standard for sizing heating and cooling equipment.</p>
 
     <h2>Privacy by design</h2>
     <p>No accounts, no email collection, no analytics or advertising scripts today. Calculations happen in your browser. See the <a href="../privacy/">privacy policy</a> for details, including how cookies would be handled if advertising is added later.</p>
@@ -87,6 +108,11 @@
         <li><a href="../paver-base/">Paver Base, Sand &amp; Gravel</a></li>
         <li><a href="../mini-split-btu/">Mini-Split BTU Calculator</a></li>
         <li><a href="../mulch-soil/">Mulch, Topsoil &amp; Gravel</a></li>
+        <li><a href="../thinset-mortar/">Thinset Mortar Calculator</a></li>
+        <li><a href="../tile-grout/">Tile Grout Calculator</a></li>
+        <li><a href="../blown-in-insulation/">Blown-In Insulation Calculator</a></li>
+        <li><a href="../french-drain-gravel/">French Drain Gravel &amp; Pipe</a></li>
+        <li><a href="../retaining-wall-block/">Retaining Wall Block &amp; Adhesive</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -105,5 +131,6 @@
   </div>
 </footer>
 
+<script src="../assets/js/calculators.js" defer></script>
 </body>
 </html>

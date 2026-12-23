@@ -24,8 +24,11 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 LIVE_BASE = "https://superrichkils-hash.github.io/measurekit-calculators/"
-ROUTES = ["", "epoxy-resin/", "concrete-bags/", "paver-base/", "mini-split-btu/", "mulch-soil/", "about/", "privacy/", "contact/"]
-CALC_ROUTES = ["epoxy-resin/", "concrete-bags/", "paver-base/", "mini-split-btu/", "mulch-soil/"]
+ROUTES = ["", "epoxy-resin/", "concrete-bags/", "paver-base/", "mini-split-btu/", "mulch-soil/",
+          "thinset-mortar/", "tile-grout/", "blown-in-insulation/", "french-drain-gravel/", "retaining-wall-block/",
+          "about/", "privacy/", "contact/"]
+CALC_ROUTES = ["epoxy-resin/", "concrete-bags/", "paver-base/", "mini-split-btu/", "mulch-soil/",
+               "thinset-mortar/", "tile-grout/", "blown-in-insulation/", "french-drain-gravel/", "retaining-wall-block/"]
 
 PASS = 0
 FAIL = 0
@@ -44,6 +47,14 @@ def check(cond, label, detail=""):
 
 def approx(a, b, tol=1e-3):
     return abs(a - b) <= tol * max(1.0, abs(b))
+
+
+def jfmt(x, d=2):
+    """Mimic JS toLocaleString with min 0 / max d fraction digits."""
+    s = f"{x:,.{d}f}"
+    if '.' in s:
+        s = s.rstrip('0').rstrip('.')
+    return s
 
 
 # ------------------------------------------------------------------ independent reference math (Python)
@@ -111,6 +122,81 @@ def ref_mulch(area, depth, bag, waste):
     cuft = area * (depth / 12.0) * (1 + waste / 100.0)
     return {"totalCuFt": cuft, "cuYd": cuft / 27.0, "bags2": math.ceil(cuft / 2 - 1e-9),
             "bags3": math.ceil(cuft / 3 - 1e-9), "selected": math.ceil(cuft / bag - 1e-9)}
+
+
+THINSET_COVERAGE = {"1/4x1/4": 90, "1/4x3/8": 70, "1/2x1/2": 45}
+QT_TO_L = 0.946352946
+GROUT_LB_CUFT = 100.0
+LB_TO_KG = 0.45359237
+
+
+def ref_thinset(area, notch, bb, waste):
+    cov = THINSET_COVERAGE[notch]
+    bb_area = area * (1.20 if bb else 1.0)
+    eff = bb_area * (1 + waste / 100.0)
+    bags = math.ceil(eff / cov - 1e-9)
+    return {"effectiveAreaSqFt": eff, "bags": bags, "waterQt": bags * 5.5,
+            "waterL": bags * 5.5 * QT_TO_L, "coverageBoughtSqFt": bags * cov,
+            "coveragePerBag": cov}
+
+
+def ref_grout(area, L, W, T, J, waste):
+    per = ((L + W) / (L * W)) * T * J * GROUT_LB_CUFT / 12.0
+    total = area * per * (1 + waste / 100.0)
+    lb_gal = GROUT_LB_CUFT * 231 / 1728.0
+    return {"lbPerSqFt": per, "totalLb": total, "totalKg": total * LB_TO_KG,
+            "bags10": math.ceil(total / 10 - 1e-9), "bags25": math.ceil(total / 25 - 1e-9),
+            "premixGal": total / lb_gal, "premixTubs": math.ceil(total / lb_gal - 1e-9),
+            "coveragePerGal": lb_gal / per if per else 0,
+            "coveragePer10Lb": 10 / per if per else 0}
+
+
+def ref_blownin(area, existing, target, material, waste):
+    r_per_in, sqft_r = {"cellulose": (3.7, 720), "fiberglass": (2.5, 840)}[material]
+    added = max(0, target - existing)
+    depth = added / r_per_in
+    eff = area * (1 + waste / 100.0)
+    bags = math.ceil(eff * added / sqft_r - 1e-9)
+    return {"addedR": added, "depthIn": depth, "depthCm": depth * 2.54,
+            "effectiveAreaSqFt": eff, "bags": bags,
+            "coveragePerBag": sqft_r / added if added else 0}
+
+
+def ref_drain(length, w, d, pipe, waste):
+    ta = w * d
+    pa = math.pi * (pipe / 2.0) ** 2
+    ga = max(0, ta - pa)
+    raw = ga / 144.0 * length
+    total = raw * (1 + waste / 100.0)
+    cuyd = total / 27.0
+    strip = w + 2 * d + 12
+    fabric = length * strip / 12.0
+    return {"trenchAreaSqIn": ta, "pipeAreaSqIn": pa, "gravelAreaSqIn": ga,
+            "rawCuFt": raw, "totalCuFt": total, "totalCuM": total * 0.028316846592,
+            "cuYd": cuyd, "tons": cuyd * 1.35,
+            "bags50": math.ceil(total / 0.5 - 1e-9), "pipeSticks": math.ceil(length / 10 - 1e-9),
+            "fabricStripWidthIn": strip, "fabricSqFt": fabric,
+            "fabricRolls3x50": math.ceil(fabric / 150 - 1e-9),
+            "fabricRolls4x100": math.ceil(fabric / 400 - 1e-9), "needsWideRoll": strip > 36}
+
+
+def ref_wall(length, height, block, buried, capstone, waste):
+    bl, bh = {"12x4": (12, 4), "16x6": (16, 6), "18x6": (18, 6)}[block]
+    eff_h = height + (bh / 12.0 if buried else 0)
+    face = length * eff_h
+    aw = face * (1 + waste / 100.0)
+    bface = bl * bh / 144.0
+    blocks = math.ceil(aw / bface - 1e-9)
+    courses = math.ceil(eff_h * 12 / bh - 1e-9) if eff_h > 0 else 0
+    bpc = math.ceil(length * 12 / bl - 1e-9) if length > 0 else 0
+    caps = math.ceil((length * 12 / bl) * (1 + waste / 100.0) - 1e-9) if capstone and length > 0 else 0
+    gcuft = length * eff_h * 1.0 * (1 + waste / 100.0)
+    gcy = gcuft / 27.0
+    units = blocks + caps
+    return {"effectiveHeightFt": eff_h, "blocks": blocks, "courses": courses,
+            "blocksPerCourse": bpc, "capstones": caps, "gravelCuFt": gcuft,
+            "gravelCuYd": gcy, "gravelTons": gcy * 1.35,
+            "tubes10oz": math.ceil(units / 12 - 1e-9), "tubes28oz": math.ceil(units / 34 - 1e-9)}
 
 
 # ------------------------------------------------------------------ local server
@@ -219,6 +305,71 @@ def test_pure_functions(page, base):
         check(r["bags2"] == e["bags2"] and r["bags3"] == e["bags3"] and r["bagsSelected"] == e["selected"], f"calcMulch[{area}].bags", str(r))
     r = page.evaluate("MeasureKitCalc.calcMulch({areaSqFt:400,depthIn:3,bagCuFt:2,wastePct:10})")
     check(r["bags2"] == 55 and r["bags3"] == 37 and abs(r["totalCuYd"] - 4.074) < 0.001, "mulch worked example", str(r))
+
+    # Thinset mortar
+    for (area, notch, bb, w) in [(120, "1/4x3/8", False, 10), (32, "1/2x1/2", True, 10),
+                                 (200, "1/4x1/4", False, 0), (100, "1/4x1/4", True, 15)]:
+        r = page.evaluate("a => MeasureKitCalc.calcThinset({areaSqFt:a[0],notch:a[1],backButter:a[2],wastePct:a[3]})", [area, notch, bb, w])
+        e = ref_thinset(area, notch, bb, w)
+        check(r["bags"] == e["bags"], f"calcThinset[{area},{notch},{bb},{w}].bags", f"{r['bags']} vs {e['bags']}")
+        for k in ("effectiveAreaSqFt", "waterQt", "waterL", "coverageBoughtSqFt", "coveragePerBag"):
+            check(approx(r[k], e[k], 1e-6), f"calcThinset[{area},{notch},{bb},{w}].{k}", f"{r[k]} vs {e[k]}")
+    r = page.evaluate("MeasureKitCalc.calcThinset({areaSqFt:120,notch:'1/4x3/8',backButter:false,wastePct:10})")
+    check(r["bags"] == 2 and abs(r["waterQt"] - 11) < 1e-9 and abs(r["waterL"] - 10.4099) < 0.001 and r["coverageBoughtSqFt"] == 140, "thinset worked example", str(r))
+    r = page.evaluate("MeasureKitCalc.calcThinset({areaSqFt:32,notch:'1/2x1/2',backButter:true,wastePct:10})")
+    check(r["bags"] == 1 and abs(r["effectiveAreaSqFt"] - 42.24) < 1e-9, "thinset back-butter example", str(r))
+
+    # Tile grout
+    for (area, L, W, T, J, w) in [(300, 12, 12, 0.375, 0.125, 10), (48, 6, 3, 0.3125, 0.0625, 10),
+                                  (100, 18, 18, 0.375, 0.1875, 0), (300, 12, 24, 0.375, 0.125, 10)]:
+        r = page.evaluate("a => MeasureKitCalc.calcTileGrout({areaSqFt:a[0],tileLIn:a[1],tileWIn:a[2],tileThickIn:a[3],jointIn:a[4],wastePct:a[5]})", [area, L, W, T, J, w])
+        e = ref_grout(area, L, W, T, J, w)
+        for k in ("lbPerSqFt", "totalLb", "totalKg", "premixGal", "coveragePerGal"):
+            check(approx(r[k], e[k], 1e-6), f"calcTileGrout[{area},{L},{W},{T},{J},{w}].{k}", f"{r[k]} vs {e[k]}")
+        check(r["bags10"] == e["bags10"] and r["bags25"] == e["bags25"] and r["premixTubs"] == e["premixTubs"],
+              f"calcTileGrout[{area},{L},{W}].bags", f"{r['bags10']}/{r['bags25']}/{r['premixTubs']} vs {e['bags10']}/{e['bags25']}/{e['premixTubs']}")
+    r = page.evaluate("MeasureKitCalc.calcTileGrout({areaSqFt:300,tileLIn:12,tileWIn:24,tileThickIn:0.375,jointIn:0.125,wastePct:10})")
+    check(abs(r["totalLb"] - 16.113) < 0.001 and r["bags10"] == 2 and r["bags25"] == 1 and r["premixTubs"] == 2, "grout worked example", str(r))
+    check(abs(r["coveragePer10Lb"] - 204.8) < 0.05, "grout 12x24 1/8 coverage per 10 lb", str(r["coveragePer10Lb"]))
+    r12 = page.evaluate("MeasureKitCalc.calcTileGrout({areaSqFt:100,tileLIn:12,tileWIn:12,tileThickIn:0.375,jointIn:0.125,wastePct:10})")
+    check(abs(r12["coveragePer10Lb"] - 153.6) < 0.05, "grout 12x12 1/8 coverage per 10 lb", str(r12["coveragePer10Lb"]))
+
+    # Blown-in insulation
+    for (area, ex, tg, mat, w) in [(1000, 13, 49, "cellulose", 10), (500, 0, 38, "fiberglass", 10),
+                                   (1200, 19, 60, "cellulose", 10), (800, 38, 49, "fiberglass", 15),
+                                   (600, 49, 49, "cellulose", 10)]:
+        r = page.evaluate("a => MeasureKitCalc.calcBlownIn({areaSqFt:a[0],existingR:a[1],targetR:a[2],material:a[3],wastePct:a[4]})", [area, ex, tg, mat, w])
+        e = ref_blownin(area, ex, tg, mat, w)
+        for k in ("addedR", "depthIn", "depthCm", "effectiveAreaSqFt", "coveragePerBag"):
+            check(approx(r[k], e[k], 1e-6), f"calcBlownIn[{area},{ex},{tg},{mat},{w}].{k}", f"{r[k]} vs {e[k]}")
+        check(r["bags"] == e["bags"], f"calcBlownIn[{area},{ex},{tg},{mat},{w}].bags", f"{r['bags']} vs {e['bags']}")
+    r = page.evaluate("MeasureKitCalc.calcBlownIn({areaSqFt:1000,existingR:13,targetR:49,material:'cellulose',wastePct:10})")
+    check(r["addedR"] == 36 and abs(r["depthIn"] - 9.7297) < 0.001 and r["bags"] == 55 and abs(r["coveragePerBag"] - 20) < 1e-9, "insulation worked example", str(r))
+
+    # French drain
+    for (length, w, d, pipe, waste) in [(25, 12, 12, 4, 10), (40, 12, 18, 4, 10), (60, 18, 24, 6, 10), (100, 24, 24, 4, 0)]:
+        r = page.evaluate("a => MeasureKitCalc.calcFrenchDrain({lengthFt:a[0],widthIn:a[1],depthIn:a[2],pipeDiaIn:a[3],wastePct:a[4]})", [length, w, d, pipe, waste])
+        e = ref_drain(length, w, d, pipe, waste)
+        for k in ("trenchAreaSqIn", "pipeAreaSqIn", "gravelAreaSqIn", "rawCuFt", "totalCuFt", "cuYd", "tons",
+                  "fabricStripWidthIn", "fabricSqFt"):
+            check(approx(r[k], e[k], 1e-6), f"calcFrenchDrain[{length},{w},{d},{pipe},{waste}].{k}", f"{r[k]} vs {e[k]}")
+        check(r["bags50"] == e["bags50"] and r["pipeSticks"] == e["pipeSticks"] and r["fabricRolls3x50"] == e["fabricRolls3x50"] and r["fabricRolls4x100"] == e["fabricRolls4x100"] and r["needsWideRoll"] == e["needsWideRoll"],
+              f"calcFrenchDrain[{length},{w},{d},{pipe}].counts", str(r))
+    r = page.evaluate("MeasureKitCalc.calcFrenchDrain({lengthFt:25,widthIn:12,depthIn:12,pipeDiaIn:4,wastePct:10})")
+    check(abs(r["totalCuFt"] - 25.10) < 0.01 and abs(r["cuYd"] - 0.9296) < 0.001 and abs(r["tons"] - 1.255) < 0.001 and r["bags50"] == 51 and r["pipeSticks"] == 3 and r["fabricSqFt"] == 100, "drain worked example", str(r))
+
+    # Retaining wall
+    for (length, h, block, buried, cap, w) in [(20, 3, "16x6", True, True, 10), (10, 2, "16x6", True, True, 10),
+                                               (30, 4, "18x6", True, True, 10), (20, 3, "16x6", False, True, 10),
+                                               (12, 4, "12x4", True, False, 15)]:
+        r = page.evaluate("a => MeasureKitCalc.calcRetainingWall({lengthFt:a[0],heightFt:a[1],block:a[2],buried:a[3],capstone:a[4],wastePct:a[5]})", [length, h, block, buried, cap, w])
+        e = ref_wall(length, h, block, buried, cap, w)
+        for k in ("effectiveHeightFt", "gravelCuFt", "gravelCuYd", "gravelTons"):
+            check(approx(r[k], e[k], 1e-6), f"calcRetainingWall[{length},{h},{block},{buried},{cap},{w}].{k}", f"{r[k]} vs {e[k]}")
+        for k in ("blocks", "courses", "blocksPerCourse", "capstones", "tubes10oz", "tubes28oz"):
+            check(r[k] == e[k], f"calcRetainingWall[{length},{h},{block},{buried},{cap},{w}].{k}", f"{r[k]} vs {e[k]}")
+    r = page.evaluate("MeasureKitCalc.calcRetainingWall({lengthFt:20,heightFt:3,block:'16x6',buried:true,capstone:true,wastePct:10})")
+    check(r["blocks"] == 116 and r["capstones"] == 17 and r["courses"] == 7 and abs(r["gravelCuYd"] - 2.8519) < 1e-3 and r["tubes10oz"] == 12 and r["tubes28oz"] == 4, "wall worked example", str(r))
 
 
 def text(page, sel):
@@ -439,6 +590,228 @@ def test_mulch_ui(page, base):
     check(text(page, '[data-out="bagMain"]') == "28 bags", "mulch metric same", text(page, '[data-out="bagMain"]'))
 
 
+def test_thinset_ui(page, base):
+    page.goto(base + "thinset-mortar/", wait_until="load")
+    check(text(page, '[data-out="bagsMain"]') == "2 bags", "thinset UI default bags", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="coveragePerBag"]') == "70 sq ft", "thinset UI coverage", text(page, '[data-out="coveragePerBag"]'))
+    check(text(page, '[data-out="waterMain"]') == "11.0 qt", "thinset UI water", text(page, '[data-out="waterMain"]'))
+    check(text(page, '[data-out="waterSub"]') == "2.75 gal · 10.4 L", "thinset UI water sub", text(page, '[data-out="waterSub"]'))
+    check(text(page, '[data-out="effectiveArea"]') == "132 sq ft", "thinset UI effective area", text(page, '[data-out="effectiveArea"]'))
+    check(text(page, '[data-out="bagsRaw"]') == "1.89 → 2 bags", "thinset UI raw bags", text(page, '[data-out="bagsRaw"]'))
+
+    page.click('[data-preset="shower-wall"]')
+    check(page.input_value("#ts-length") == "4" and page.input_value("#ts-width") == "8", "thinset shower preset inputs")
+    check(page.is_checked("#ts-backbutter") and page.input_value("#ts-notch") == "1/2x1/2", "thinset shower preset toggles")
+    exp = ref_thinset(32, "1/2x1/2", True, 10)
+    check(text(page, '[data-out="bagsMain"]') == f"{exp['bags']} bag", "thinset shower bags", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="waterMain"]') == "5.5 qt", "thinset shower water", text(page, '[data-out="waterMain"]'))
+
+    page.click('[data-preset="bath-floor"]')
+    check(text(page, '[data-out="bagsMain"]') == "1 bag", "thinset bath preset bags", text(page, '[data-out="bagsMain"]'))
+    page.click('[data-preset="kitchen-floor"]')
+    check(text(page, '[data-out="bagsMain"]') == "2 bags" and not page.is_checked("#ts-backbutter"), "thinset kitchen preset", text(page, '[data-out="bagsMain"]'))
+
+    # direct area mode
+    page.click('[data-mode-btn="area"]')
+    check(not page.is_hidden("#ts-area-group") and page.is_hidden("#ts-dims-group"), "thinset area mode toggles groups")
+    set_input(page, "#ts-area", 200)
+    page.select_option("#ts-notch", "1/4x1/4")
+    set_input(page, "#ts-waste", 0)
+    check(text(page, '[data-out="bagsMain"]') == "3 bags", "thinset direct area bags", text(page, '[data-out="bagsMain"]'))
+    page.check("#ts-backbutter")
+    check(text(page, '[data-out="bagsMain"]') == "3 bags", "thinset back-butter 240/90", text(page, '[data-out="bagsMain"]'))
+    set_input(page, "#ts-area", 150)
+    check(text(page, '[data-out="bagsMain"]') == "2 bags", "thinset back-butter 180/90", text(page, '[data-out="bagsMain"]'))
+    page.uncheck("#ts-backbutter")
+    check(text(page, '[data-out="bagsMain"]') == "2 bags", "thinset 150/90=1.67 bag", text(page, '[data-out="bagsMain"]'))
+
+    set_input(page, "#ts-price", 22)
+    check(text(page, '[data-out="costTotal"]') == "$44.00", "thinset cost", text(page, '[data-out="costTotal"]'))
+
+    page.click('[data-unit-btn="metric"]')
+    check(page.input_value("#ts-area") == "13.94", "thinset metric area conversion", page.input_value("#ts-area"))
+    check(text(page, '[data-out="bagsMain"]') == "2 bags", "thinset metric same result", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="waterMain"]') == "10.4 L", "thinset metric water", text(page, '[data-out="waterMain"]'))
+
+    page.click("[data-copy]")
+    page.wait_for_timeout(150)
+    check("Copied" in text(page, "[data-copy-status]"), "thinset copy status", text(page, "[data-copy-status]"))
+
+
+def test_grout_ui(page, base):
+    page.goto(base + "tile-grout/", wait_until="load")
+    check(text(page, '[data-out="groutMain"]') == "21.5 lb", "grout UI default main", text(page, '[data-out="groutMain"]'))
+    check(text(page, '[data-out="bags10"]') == "3 bags" and text(page, '[data-out="bags25"]') == "1 bag", "grout UI default bags", text(page, '[data-out="bags10"]'))
+    check(text(page, '[data-out="lbPerSqFt"]') == "0.065 lb/sq ft", "grout UI per sqft", text(page, '[data-out="lbPerSqFt"]'))
+    check(text(page, '[data-out="jointVolume"]') == "1.13 cu in of joint per sq ft", "grout UI joint volume", text(page, '[data-out="jointVolume"]'))
+    check(text(page, '[data-out="premixMain"]') == "2 × 1 gal tubs", "grout UI premix", text(page, '[data-out="premixMain"]'))
+    check("205 sq ft" in text(page, '[data-out="premixSub"]'), "grout UI premix coverage", text(page, '[data-out="premixSub"]'))
+    check(text(page, '[data-out="rawLb"]') == "19.53 lb", "grout UI raw lb", text(page, '[data-out="rawLb"]'))
+    check(text(page, '[data-out="totalGrout"]') == "21.48 lb (9.75 kg)", "grout UI total", text(page, '[data-out="totalGrout"]'))
+    check(text(page, '[data-out="tileDimsOut"]') == "12 in × 12 in · 0.38 in thick", "grout UI tile dims", text(page, '[data-out="tileDimsOut"]'))
+    check(text(page, '[data-out="jointOut"]') == "1/8 in (3.2 mm)", "grout UI joint label", text(page, '[data-out="jointOut"]'))
+
+    page.click('[data-preset="large-floor"]')
+    check(page.input_value("#gr-tile-w") == "24" and page.input_value("#gr-joint") == "0.125", "grout large-floor preset inputs")
+    exp = ref_grout(300, 12, 24, 0.375, 0.125, 10)
+    check(text(page, '[data-out="groutMain"]') == f"{exp['totalLb']:.1f} lb", "grout large-floor main", text(page, '[data-out="groutMain"]'))
+    check(text(page, '[data-out="bags10"]') == f"{exp['bags10']} bags" and text(page, '[data-out="bags25"]') == f"{exp['bags25']} bag", "grout large-floor bags", text(page, '[data-out="bags10"]'))
+
+    page.click('[data-preset="subway-backsplash"]')
+    check(page.input_value("#gr-tile-t") == "0.3125" and page.input_value("#gr-joint") == "0.0625", "grout subway preset inputs")
+    exp = ref_grout(48, 6, 3, 0.3125, 0.0625, 10)
+    check(text(page, '[data-out="groutMain"]') == f"{exp['totalLb']:.1f} lb", "grout subway main", text(page, '[data-out="groutMain"]'))
+
+    page.click('[data-mode-btn="area"]')
+    check(not page.is_hidden("#gr-area-group") and page.is_hidden("#gr-dims-group"), "grout direct area toggles")
+    set_input(page, "#gr-area", 100)
+    page.select_option("#gr-joint", "0.25")
+    set_input(page, "#gr-tile-l", 12)
+    set_input(page, "#gr-tile-w", 12)
+    set_input(page, "#gr-tile-t", 0.375)
+    exp = ref_grout(100, 12, 12, 0.375, 0.25, 10)
+    check(text(page, '[data-out="groutMain"]') == f"{exp['totalLb']:.1f} lb", "grout direct area main", text(page, '[data-out="groutMain"]'))
+
+    set_input(page, "#gr-price", 1.2)
+    exp_cost = exp["totalLb"] * 1.2
+    check(text(page, '[data-out="costTotal"]') == f"${exp_cost:,.2f}", "grout cost", text(page, '[data-out="costTotal"]') + " exp " + f"${exp_cost:,.2f}")
+
+    page.click('[data-unit-btn="metric"]')
+    check(page.input_value("#gr-area") == "9.29", "grout metric area conversion", page.input_value("#gr-area"))
+    check(page.input_value("#gr-tile-l") == "30.48", "grout metric tile conversion", page.input_value("#gr-tile-l"))
+    check(text(page, '[data-out="groutMain"]') == f"{exp['totalKg']:,.2f} kg", "grout metric main", text(page, '[data-out="groutMain"]'))
+
+
+def test_insulation_ui(page, base):
+    page.goto(base + "blown-in-insulation/", wait_until="load")
+    check(text(page, '[data-out="bagsMain"]') == "55 bags", "insulation UI default bags", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="addedR"]') == "R-36", "insulation UI added R", text(page, '[data-out="addedR"]'))
+    check(text(page, '[data-out="depthMain"]') == "9.7 in", "insulation UI depth", text(page, '[data-out="depthMain"]'))
+    check(text(page, '[data-out="coveragePerBag"]') == "20.0 sq ft", "insulation UI coverage/bag", text(page, '[data-out="coveragePerBag"]'))
+    check(text(page, '[data-out="effectiveArea"]') == "1,100 sq ft", "insulation UI eff area", text(page, '[data-out="effectiveArea"]'))
+    check(text(page, '[data-out="depthOut"]') == "9.7 in (24.7 cm)", "insulation UI depth out", text(page, '[data-out="depthOut"]'))
+    check(text(page, '[data-out="materialOut"]') == "Cellulose (R-3.7 per inch, 25 lb bags)", "insulation UI material", text(page, '[data-out="materialOut"]'))
+
+    page.click('[data-preset="attic-500-r0-38"]')
+    exp = ref_blownin(500, 0, 38, "fiberglass", 10)
+    check(page.input_value("#in-material") == "fiberglass" and page.input_value("#in-existing") == "0", "insulation preset inputs")
+    check(text(page, '[data-out="bagsMain"]') == f"{exp['bags']} bags", "insulation fiberglass bags", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="depthMain"]') == "15.2 in", "insulation fiberglass depth", text(page, '[data-out="depthMain"]'))
+    check(text(page, '[data-out="addedR"]') == "R-38", "insulation preset added R", text(page, '[data-out="addedR"]'))
+
+    page.click('[data-preset="attic-1200-r19-60"]')
+    exp = ref_blownin(1200, 19, 60, "cellulose", 10)
+    check(text(page, '[data-out="bagsMain"]') == f"{exp['bags']} bags", "insulation 1200 bags", text(page, '[data-out="bagsMain"]'))
+
+    set_input(page, "#in-existing", 60)
+    check(text(page, '[data-out="addedR"]') == "R-0" and text(page, '[data-out="bagsMain"]') == "0 bags", "insulation no added R", text(page, '[data-out="addedR"]'))
+
+    page.click('[data-preset="attic-1000-r13-49"]')
+    page.select_option("#in-material", "fiberglass")
+    exp = ref_blownin(1000, 13, 49, "fiberglass", 10)
+    check(text(page, '[data-out="bagsMain"]') == f"{exp['bags']} bags", "insulation switch to fiberglass", text(page, '[data-out="bagsMain"]'))
+
+    set_input(page, "#in-price", 16)
+    check(text(page, '[data-out="costTotal"]') == f"${exp['bags'] * 16:,.2f}", "insulation cost", text(page, '[data-out="costTotal"]'))
+
+    page.click('[data-unit-btn="metric"]')
+    check(page.input_value("#in-area") == "92.9", "insulation metric area conversion", page.input_value("#in-area"))
+    check(text(page, '[data-out="bagsMain"]') == f"{exp['bags']} bags", "insulation metric same bags", text(page, '[data-out="bagsMain"]'))
+    check(text(page, '[data-out="depthMain"]') == f"{exp['depthCm']:.1f} cm", "insulation metric depth", text(page, '[data-out="depthMain"]'))
+    check(text(page, '[data-out="effectiveArea"]') == "102 m²", "insulation metric eff area", text(page, '[data-out="effectiveArea"]'))
+
+
+def test_drain_ui(page, base):
+    page.goto(base + "french-drain-gravel/", wait_until="load")
+    check(text(page, '[data-out="gravelMain"]') == "0.93 cu yd", "drain UI default main", text(page, '[data-out="gravelMain"]'))
+    check(text(page, '[data-out="gravelSub"]') == "≈ 1.26 tons · 51 × 50 lb bags", "drain UI default sub", text(page, '[data-out="gravelSub"]'))
+    check(text(page, '[data-out="gravelYd"]') == "0.93 cu yd" and text(page, '[data-out="gravelYdSub"]') == "0.71 m³", "drain UI cu yd", text(page, '[data-out="gravelYdSub"]'))
+    check(text(page, '[data-out="gravelTons"]') == "≈ 1.26 tons" and text(page, '[data-out="gravelTonsSub"]') == "1.14 metric tonnes", "drain UI tons", text(page, '[data-out="gravelTonsSub"]'))
+    check(text(page, '[data-out="gravelBags"]') == "51 bags", "drain UI bags", text(page, '[data-out="gravelBags"]'))
+    check(text(page, '[data-out="pipeSticks"]') == "3 × 10 ft", "drain UI pipe sticks", text(page, '[data-out="pipeSticks"]'))
+    check(text(page, '[data-out="pipeArea"]') == "12.6 sq in (4 in pipe)", "drain UI pipe area", text(page, '[data-out="pipeArea"]'))
+    check(text(page, '[data-out="gravelArea"]') == "131.4 sq in", "drain UI gravel area", text(page, '[data-out="gravelArea"]'))
+    check(text(page, '[data-out="fabricOut"]') == "100 sq ft · strip 48 in wide", "drain UI fabric", text(page, '[data-out="fabricOut"]'))
+    check("4 ft wide roll" in text(page, '[data-out="fabricNote"]'), "drain UI fabric wide note", text(page, '[data-out="fabricNote"]'))
+
+    page.click('[data-preset="foundation-40"]')
+    exp = ref_drain(40, 12, 18, 4, 10)
+    check(page.input_value("#fd-length") == "40" and page.input_value("#fd-depth") == "18", "drain foundation preset inputs")
+    check(text(page, '[data-out="gravelMain"]') == f"{jfmt(exp['cuYd'])} cu yd", "drain foundation cu yd", text(page, '[data-out="gravelMain"]'))
+    check(text(page, '[data-out="pipeSticks"]') == f"{exp['pipeSticks']} × 10 ft", "drain foundation pipe", text(page, '[data-out="pipeSticks"]'))
+
+    page.click('[data-preset="driveway-60"]')
+    exp = ref_drain(60, 18, 24, 6, 10)
+    check(page.input_value("#fd-pipe") == "6", "drain driveway pipe 6")
+    check(text(page, '[data-out="gravelMain"]') == f"{jfmt(exp['cuYd'])} cu yd", "drain driveway cu yd", text(page, '[data-out="gravelMain"]'))
+    check(text(page, '[data-out="pipeSub"]').startswith("6 in perforated pipe · 28.3 sq in"), "drain driveway pipe area", text(page, '[data-out="pipeSub"]'))
+
+    page.click('[data-preset="downspout-25"]')
+    page.select_option("#fd-pipe", "6")
+    exp = ref_drain(25, 12, 12, 6, 10)
+    check(text(page, '[data-out="gravelMain"]') == f"{jfmt(exp['cuYd'])} cu yd", "drain 6in pipe cu yd", text(page, '[data-out="gravelMain"]'))
+
+    page.select_option("#fd-pipe", "4")
+    set_input(page, "#fd-price-ton", 45)
+    set_input(page, "#fd-price-bag", 5.5)
+    exp = ref_drain(25, 12, 12, 4, 10)
+    cost = exp["tons"] * 45 + exp["bags50"] * 5.5
+    check(text(page, '[data-out="costTotal"]') == f"${cost:,.2f}", "drain cost", text(page, '[data-out="costTotal"]') + " exp " + f"${cost:,.2f}")
+
+    page.click('[data-unit-btn="metric"]')
+    check(page.input_value("#fd-length") == "7.62" and page.input_value("#fd-width") == "30.48", "drain metric conversion", page.input_value("#fd-length") + "/" + page.input_value("#fd-width"))
+    check(text(page, '[data-out="gravelMain"]') == f"{jfmt(exp['totalCuM'])} m³", "drain metric main", text(page, '[data-out="gravelMain"]'))
+
+
+def test_wall_ui(page, base):
+    page.goto(base + "retaining-wall-block/", wait_until="load")
+    check(text(page, '[data-out="blocksMain"]') == "116 blocks", "wall UI default blocks", text(page, '[data-out="blocksMain"]'))
+    check(text(page, '[data-out="capsMain"]') == "17 capstones", "wall UI default caps", text(page, '[data-out="capsMain"]'))
+    check(text(page, '[data-out="gravelYd"]') == "2.85 cu yd" and text(page, '[data-out="gravelTons"]') == "≈ 3.85 tons", "wall UI gravel", text(page, '[data-out="gravelYd"]'))
+    check(text(page, '[data-out="adhesiveMain"]') == "12 × 10 oz tubes" and text(page, '[data-out="adhesiveSub"]') == "or 4 × 28 oz tubes · 133 blocks & caps bonded", "wall UI adhesive", text(page, '[data-out="adhesiveSub"]'))
+    check(text(page, '[data-out="coursesMain"]') == "7 courses" and text(page, '[data-out="coursesSub"]') == "≈ 15 blocks per course", "wall UI courses", text(page, '[data-out="coursesMain"]'))
+    check(text(page, '[data-out="exposedArea"]') == "60 sq ft", "wall UI exposed area", text(page, '[data-out="exposedArea"]'))
+    check(text(page, '[data-out="effectiveHeight"]') == "3.50 ft", "wall UI effective height", text(page, '[data-out="effectiveHeight"]'))
+    check(text(page, '[data-out="blockFace"]') == "16 × 6 in block = 0.67 sq ft face", "wall UI block face", text(page, '[data-out="blockFace"]'))
+    check(text(page, '[data-out="gravelCuFt"]') == "77 cu ft · 1 ft wide drainage column", "wall UI gravel cu ft", text(page, '[data-out="gravelCuFt"]'))
+
+    page.click('[data-preset="planter-10x2"]')
+    exp = ref_wall(10, 2, "16x6", True, True, 10)
+    check(page.input_value("#rw-length") == "10" and page.input_value("#rw-height") == "2", "wall planter preset inputs")
+    check(text(page, '[data-out="blocksMain"]') == f"{exp['blocks']} blocks", "wall planter blocks", text(page, '[data-out="blocksMain"]'))
+    check(text(page, '[data-out="capsMain"]') == f"{exp['capstones']} capstones", "wall planter caps", text(page, '[data-out="capsMain"]'))
+
+    page.click('[data-preset="terrace-30x4"]')
+    exp = ref_wall(30, 4, "18x6", True, True, 10)
+    check(page.input_value("#rw-block") == "18x6", "wall terrace block preset")
+    check(text(page, '[data-out="blocksMain"]') == f"{exp['blocks']} blocks", "wall terrace blocks", text(page, '[data-out="blocksMain"]'))
+    check(text(page, '[data-out="coursesMain"]') == f"{exp['courses']} courses", "wall terrace courses", text(page, '[data-out="coursesMain"]'))
+    check(text(page, '[data-out="adhesiveMain"]') == f"{exp['tubes10oz']} × 10 oz tubes", "wall terrace adhesive", text(page, '[data-out="adhesiveMain"]'))
+
+    page.click('[data-preset="garden-20x3"]')
+    page.uncheck("#rw-buried")
+    exp = ref_wall(20, 3, "16x6", False, True, 10)
+    check(text(page, '[data-out="blocksMain"]') == f"{exp['blocks']} blocks", "wall no buried blocks", text(page, '[data-out="blocksMain"]'))
+    check(text(page, '[data-out="coursesMain"]') == "6 courses", "wall no buried courses", text(page, '[data-out="coursesMain"]'))
+    page.uncheck("#rw-capstone")
+    check(text(page, '[data-out="capsMain"]') == "Not included", "wall no capstones label", text(page, '[data-out="capsMain"]'))
+    check("Include capstones" in text(page, '[data-out="capsSub"]'), "wall no capstones hint", text(page, '[data-out="capsSub"]'))
+    exp = ref_wall(20, 3, "16x6", False, False, 10)
+    check(text(page, '[data-out="adhesiveMain"]') == f"{exp['tubes10oz']} × 10 oz tubes", "wall no caps adhesive", text(page, '[data-out="adhesiveMain"]'))
+    page.check("#rw-buried")
+    page.check("#rw-capstone")
+
+    set_input(page, "#rw-price-block", 3.5)
+    set_input(page, "#rw-price-cap", 6)
+    exp = ref_wall(20, 3, "16x6", True, True, 10)
+    cost = exp["blocks"] * 3.5 + exp["capstones"] * 6
+    check(text(page, '[data-out="costTotal"]') == f"${cost:,.2f}", "wall cost", text(page, '[data-out="costTotal"]') + " exp " + f"${cost:,.2f}")
+
+    page.click('[data-unit-btn="metric"]')
+    check(page.input_value("#rw-length") == "6.096" and page.input_value("#rw-height") == "0.914", "wall metric conversion", page.input_value("#rw-length") + "/" + page.input_value("#rw-height"))
+    check(text(page, '[data-out="blocksMain"]') == f"{exp['blocks']} blocks", "wall metric same blocks", text(page, '[data-out="blocksMain"]'))
+
+
 def test_html_and_content(browser, base):
     page = browser.new_page()
     # content scans (raw files)
@@ -537,8 +910,55 @@ def test_html_and_content(browser, base):
     check(page.locator(".disclaimer-line").count() == 1 and "building code" in page.inner_text(".disclaimer-line").lower(), "concrete disclaimer")
     page.goto(base + "mini-split-btu/", wait_until="load")
     check(page.locator(".disclaimer-line").count() == 1 and "building" in page.inner_text(".disclaimer-line").lower(), "minisplit disclaimer")
+    page.goto(base + "thinset-mortar/", wait_until="load")
+    check(page.locator(".disclaimer-line").count() == 1 and "technical data sheet" in page.inner_text(".disclaimer-line").lower(), "thinset disclaimer")
+    page.goto(base + "tile-grout/", wait_until="load")
+    check(page.locator(".disclaimer-line").count() == 1 and "building code" in page.inner_text(".disclaimer-line").lower(), "grout disclaimer")
+    page.goto(base + "blown-in-insulation/", wait_until="load")
+    check(page.locator(".disclaimer-line").count() == 1 and "building code" in page.inner_text(".disclaimer-line").lower(), "insulation disclaimer")
+    page.goto(base + "french-drain-gravel/", wait_until="load")
+    check(page.locator(".disclaimer-line").count() == 1 and "811" in page.inner_text(".disclaimer-line").lower(), "drain disclaimer")
+    page.goto(base + "retaining-wall-block/", wait_until="load")
+    check(page.locator(".disclaimer-line").count() == 1 and "building code" in page.inner_text(".disclaimer-line").lower(), "wall disclaimer")
+
+    # home page lists all 10 calculators
+    page.goto(base, wait_until="load")
+    check(page.locator('.card-grid .calc-card').count() == 10, "home card grid has 10 calculators", str(page.locator('.card-grid .calc-card').count()))
+    for r in CALC_ROUTES:
+        check(page.locator(f'.card-grid .calc-card[href="{r}"]').count() == 1, f"home card link {r}")
+    check(page.locator('.nav-menu a').count() == 10, "nav dropdown lists 10 calculators", str(page.locator('.nav-menu a').count()))
 
     page.close()
+
+
+def test_nav_dropdown(browser, base):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    page = ctx.new_page()
+    page.goto(base + "thinset-mortar/", wait_until="load")
+    check(page.locator("details.nav-drop").count() == 1, "nav dropdown exists")
+    check(not page.locator(".nav a.nav-aux").first.is_visible() and not page.locator(".nav a.nav-home").is_visible(), "mobile nav shows only Calculators dropdown")
+    check(page.locator(".nav-drop summary").is_visible(), "mobile nav summary visible")
+    check(page.locator('.nav-menu a[aria-current="page"]').count() == 1 and page.locator('.nav-menu a[aria-current="page"]').text_content().strip() == "Thinset mortar", "nav dropdown current link")
+    page.click("details.nav-drop summary")
+    page.wait_for_timeout(120)
+    check(page.eval_on_selector("details.nav-drop", "el => el.open") is True, "nav dropdown opens")
+    state = page.evaluate("""() => {
+        const menu = document.querySelector('.nav-menu');
+        const r = menu.getBoundingClientRect();
+        const links = Array.from(menu.querySelectorAll('a'));
+        const small = links.filter(a => { const b = a.getBoundingClientRect(); return b.height < 43.5 || b.width === 0; }).map(a => a.textContent.trim());
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, vw: window.innerWidth, vh: window.innerHeight, small,
+                 count: links.length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    }""")
+    check(state["count"] == 10, "nav dropdown 10 links", str(state["count"]))
+    check(state["left"] >= -0.5 and state["right"] <= state["vw"] + 0.5, "nav dropdown within viewport", str(state))
+    check(state["top"] >= 40 and state["bottom"] <= state["vh"] + 0.5, "nav dropdown vertical position", str(state))
+    check(len(state["small"]) == 0, "nav dropdown links >=44px", str(state["small"]))
+    check(state["overflow"] <= 1, "nav dropdown no horizontal overflow", str(state["overflow"]))
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(120)
+    check(page.eval_on_selector("details.nav-drop", "el => el.open") is False, "nav dropdown closes on Escape")
+    ctx.close()
 
 
 def test_mobile_layout(browser, base):
@@ -621,10 +1041,22 @@ def run_local():
         test_minisplit_ui(page, base)
         print("Mulch UI...")
         test_mulch_ui(page, base)
+        print("Thinset UI...")
+        test_thinset_ui(page, base)
+        print("Grout UI...")
+        test_grout_ui(page, base)
+        print("Insulation UI...")
+        test_insulation_ui(page, base)
+        print("French drain UI...")
+        test_drain_ui(page, base)
+        print("Retaining wall UI...")
+        test_wall_ui(page, base)
         print("HTML/content checks...")
         test_html_and_content(browser, base)
         print("Mobile layout checks...")
         test_mobile_layout(browser, base)
+        print("Nav dropdown...")
+        test_nav_dropdown(browser, base)
 
         check(len(errors) == 0, "no JS errors", "; ".join(errors[:5]))
         ctx.close()
